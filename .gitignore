@@ -1,0 +1,37 @@
+# Gradle / Android
+.gradle/
+build/
+*/build/
+android/.gradle/
+android/local.properties
+android/app/release/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+keystore.properties
+
+# 签名密钥（只在本地，绝不入库）
+/签名密钥/
+签名密钥/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 产物
+/dist/
+*.log

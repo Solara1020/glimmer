@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">拾光</string>
+    <string name="share_label">用拾光下载</string>
+    <string name="tagline">把喜欢的视频，好好收起来</string>
+
+    <!-- 时段问候 -->
+    <string name="greeting_morning">早上好</string>
+    <string name="greeting_afternoon">下午好</string>
+    <string name="greeting_evening">傍晚好</string>
+    <string name="greeting_night">夜深了</string>
+    <string name="greeting_morning_named">早上好，%1$s</string>
+    <string name="greeting_afternoon_named">下午好，%1$s</string>
+    <string name="greeting_evening_named">傍晚好，%1$s</string>
+    <string name="greeting_night_named">夜深了，%1$s</string>
+    <string-array name="greeting_lines_morning">
+        <item>新的一天，先把喜欢的视频收进口袋。</item>
+        <item>慢慢来，今天也会有好东西值得收藏。</item>
+        <item>把喜欢的视频好好收起来，今天也顺顺利利。</item>
+    </string-array>
+    <string-array name="greeting_lines_afternoon">
+        <item>午后犯困？先存个视频，晚上慢慢看。</item>
+        <item>阳光正好，喜欢的就顺手收起来吧。</item>
+        <item>一杯水，一条链接，剩下的交给我。</item>
+    </string-array>
+    <string-array name="greeting_lines_evening">
+        <item>忙完一天啦，把喜欢的视频留到睡前看。</item>
+        <item>晚上好，今天想收点什么？</item>
+        <item>天黑了，喜欢的视频记得存好。</item>
+    </string-array>
+    <string-array name="greeting_lines_night">
+        <item>夜深了，早点休息；视频我帮你收着。</item>
+        <item>还不睡呀？收完这一个就去休息吧。</item>
+        <item>晚安之前，把喜欢的先存下来。</item>
+    </string-array>
+
+    <!-- 主题名 -->
+    <string name="theme_soda">汽水粉</string>
+    <string name="theme_mint">薄荷青</string>
+    <string name="theme_sky">晴空蓝</string>
+    <string name="theme_grape">葡萄汽水</string>
+    <string name="theme_peach">蜜桃橘</string>
+    <string name="theme_lemon">柠檬苏打</string>
+
+    <!-- 底部导航 -->
+    <string name="tab_home">首页</string>
+    <string name="tab_files">文件</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- 首页 -->
+    <string name="home_hint">粘贴视频链接，自动识别并下载…</string>
+    <string name="home_audio_only">只要声音</string>
+    <string name="home_download">下载</string>
+    <string name="home_clear_finished">清除已结束</string>
+    <string name="home_hero_sub">复制链接回来，点一下粘贴就行；自动选最高画质</string>
+    <string name="clip_hint">剪贴板里有链接，点一下下载</string>
+    <string name="clip_hint_host">剪贴板里有 %1$s 的链接，点一下下载</string>
+    <string name="toast_clipboard_empty">剪贴板里没有文字，先去复制视频链接</string>
+    <string name="toast_no_link">没找到可下载的链接，复制完整的分享链接再试</string>
+
+    <!-- 任务 -->
+    <string name="task_parsing">正在解析链接…</string>
+    <string name="task_queued">排队中…</string>
+    <string name="task_merging">正在合并…</string>
+    <string name="task_cancelled">已取消</string>
+    <string name="task_retry">重试</string>
+    <string name="task_open">打开</string>
+    <string name="task_share">分享</string>
+    <string name="task_remove">移除</string>
+    <string name="task_cancel">取消</string>
+    <string name="task_done">已下载</string>
+    <string name="task_done_saved">已保存到%1$s</string>
+    <string name="kind_music">音乐</string>
+    <string name="kind_download">下载</string>
+    <string name="kind_album">相册</string>
+
+    <!-- 文件 -->
+    <string name="files_fav">收藏</string>
+    <string name="files_unfav">取消收藏</string>
+    <string name="files_empty_fav">还没有收藏</string>
+    <string name="files_empty_title">还没有下载好的文件</string>
+    <string name="files_empty_sub">回到首页粘贴视频链接，下载好的视频和音频会出现在这里</string>
+    <string name="files_action_open">打开</string>
+    <string name="files_action_share">分享</string>
+    <string name="files_action_delete">删除</string>
+    <string name="files_delete_title">删除这个文件？</string>
+    <string name="files_delete_text">手机里的文件和这条记录都会被删除，删了就找不回来。</string>
+    <string name="time_just_now">刚刚</string>
+    <string name="time_minutes_ago">%1$d 分钟前</string>
+    <string name="time_hours_ago">%1$d 小时前</string>
+    <string name="time_yesterday">昨天</string>
+
+    <!-- 设置 -->
+    <string name="settings_group_look">外观</string>
+    <string name="settings_group_about">关于</string>
+    <string name="settings_dark_mode">浅色 / 深色</string>
+    <string name="settings_palette">主题配色</string>
+    <string name="settings_nickname">首页怎么称呼你</string>
+    <string name="settings_nickname_empty">未设置：问候语里不带名字</string>
+    <string name="settings_nickname_title">首页该怎么称呼你？</string>
+    <string name="settings_nickname_hint">比如：小明（留空则不显示名字）</string>
+    <string name="settings_nickname_tip">只存在本机，用来在首页问候你</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_engine">解析引擎</string>
+    <string name="settings_license">开源许可</string>
+    <string name="settings_license_sum">MIT · 第三方组件</string>
+    <string name="settings_footer">Glimmer %1$s · 免费、无广告、不收集数据。基于 MIT 许可开源。</string>
+    <string name="mode_system">跟随系统</string>
+    <string name="mode_light">浅色</string>
+    <string name="mode_dark">深色</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_save">保存</string>
+    <string name="common_ok">知道了</string>
+    <string name="license_body">Glimmer（拾光）%1$s\n\n本应用以 MIT 许可开源。\n\n第三方组件：\n· yt-dlp（Unlicense）\n· yt-dlp-ejs（Unlicense / ISC / MIT）\n· Chaquopy（MIT）\n· AndroidX / Jetpack Compose / Material3（Apache-2.0）\n· FFmpeg 9.0.3：LGPL-2.1+，作为独立可执行文件只做换封装 / 合并，不重新编码（Copyright (c) 2000-2026 the FFmpeg developers；源码来自 ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz）\n· 霞鹜文楷 Lite、Hanken Grotesk 字体：SIL OFL 1.1\n\n各平台名称与图标是其各自商标，仅用于标识对应平台，本应用与各平台没有关联。\n仅供个人学习、研究与备份本人依法享有权利或已取得授权的内容；不支持 DRM 内容。</string>
+
+    <!-- 通知 -->
+    <string name="notif_channel">下载进度</string>
+    <string name="notif_preparing">正在准备下载…</string>
+    <string name="notif_parsing">正在解析链接…</string>
+    <string name="engine_loading">正在准备解析引擎…</string>
+    <string name="engine_ready">解析引擎 yt-dlp %1$s · MIT 开源</string>
+</resources>

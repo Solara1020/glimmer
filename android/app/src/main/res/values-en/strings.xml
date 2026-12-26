@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glimmer</string>
+    <string name="share_label">Download with Glimmer</string>
+    <string name="tagline">Keep the videos you love.</string>
+
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Still up?</string>
+    <string name="greeting_morning_named">Good morning, %1$s</string>
+    <string name="greeting_afternoon_named">Good afternoon, %1$s</string>
+    <string name="greeting_evening_named">Good evening, %1$s</string>
+    <string name="greeting_night_named">Still up, %1$s?</string>
+    <string-array name="greeting_lines_morning">
+        <item>A new day — tuck a favourite video into your pocket first.</item>
+        <item>Take it easy; today has something worth keeping.</item>
+        <item>Save what you love, and have a smooth day.</item>
+    </string-array>
+    <string-array name="greeting_lines_afternoon">
+        <item>Sleepy afternoon? Save a video for tonight.</item>
+        <item>Lovely light — save what catches your eye.</item>
+        <item>A glass of water, a link, and I\u2019ll handle the rest.</item>
+    </string-array>
+    <string-array name="greeting_lines_evening">
+        <item>Day\u2019s done — keep a favourite video for bedtime.</item>
+        <item>Good evening. What would you like to keep today?</item>
+        <item>It\u2019s getting dark; don\u2019t forget to save your favourites.</item>
+    </string-array>
+    <string-array name="greeting_lines_night">
+        <item>Late night — rest soon; I\u2019ll keep your videos safe.</item>
+        <item>Still awake? Save this one and get some sleep.</item>
+        <item>Before you say goodnight, tuck a favourite away.</item>
+    </string-array>
+
+    <string name="theme_soda">Soda Pink</string>
+    <string name="theme_mint">Mint</string>
+    <string name="theme_sky">Clear Sky</string>
+    <string name="theme_grape">Grape Soda</string>
+    <string name="theme_peach">Peach</string>
+    <string name="theme_lemon">Lemon Soda</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="home_hint">Paste a video link — it detects and downloads automatically…</string>
+    <string name="home_audio_only">Audio only</string>
+    <string name="home_download">Download</string>
+    <string name="home_clear_finished">Clear finished</string>
+    <string name="home_hero_sub">Copy a link, come back and tap Paste. Best quality is picked for you.</string>
+    <string name="clip_hint">There’s a link on your clipboard — tap to download</string>
+    <string name="clip_hint_host">Clipboard has a link from %1$s — tap to download</string>
+    <string name="toast_clipboard_empty">Clipboard is empty. Copy a video link first.</string>
+    <string name="toast_no_link">No downloadable link found. Copy the full share link and try again.</string>
+
+    <string name="task_parsing">Reading the link…</string>
+    <string name="task_queued">Queued…</string>
+    <string name="task_merging">Merging…</string>
+    <string name="task_cancelled">Cancelled</string>
+    <string name="task_retry">Retry</string>
+    <string name="task_open">Open</string>
+    <string name="task_share">Share</string>
+    <string name="task_remove">Remove</string>
+    <string name="task_cancel">Cancel</string>
+    <string name="task_done">Downloaded</string>
+    <string name="task_done_saved">Saved to %1$s</string>
+    <string name="kind_music">Music</string>
+    <string name="kind_download">Downloads</string>
+    <string name="kind_album">Gallery</string>
+
+    <string name="files_fav">Favourites</string>
+    <string name="files_unfav">Remove favourite</string>
+    <string name="files_empty_fav">No favourites yet</string>
+    <string name="files_empty_title">Nothing downloaded yet</string>
+    <string name="files_empty_sub">Paste a video link on the Home tab. Downloaded videos and audio will show up here.</string>
+    <string name="files_action_open">Open</string>
+    <string name="files_action_share">Share</string>
+    <string name="files_action_delete">Delete</string>
+    <string name="files_delete_title">Delete this file?</string>
+    <string name="files_delete_text">The file on your phone and this record will both be deleted. This can’t be undone.</string>
+    <string name="time_just_now">just now</string>
+    <string name="time_minutes_ago">%1$d min ago</string>
+    <string name="time_hours_ago">%1$d h ago</string>
+    <string name="time_yesterday">yesterday</string>
+
+    <string name="settings_group_look">Appearance</string>
+    <string name="settings_group_about">About</string>
+    <string name="settings_dark_mode">Light / Dark</string>
+    <string name="settings_palette">Colour theme</string>
+    <string name="settings_nickname">What should we call you?</string>
+    <string name="settings_nickname_empty">Not set — greetings won’t include a name</string>
+    <string name="settings_nickname_title">What should we call you?</string>
+    <string name="settings_nickname_hint">e.g. Alex (leave empty to hide)</string>
+    <string name="settings_nickname_tip">Stored only on this device, used in Home greetings</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_engine">Download engine</string>
+    <string name="settings_license">Open-source licences</string>
+    <string name="settings_license_sum">MIT · third-party components</string>
+    <string name="settings_footer">Glimmer %1$s · free, no ads, no data collection. Open source under MIT.</string>
+    <string name="mode_system">System</string>
+    <string name="mode_light">Light</string>
+    <string name="mode_dark">Dark</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_ok">Got it</string>
+    <string name="license_body">Glimmer %1$s\n\nThis app is open source under the MIT License.\n\nThird-party components:\n· yt-dlp (Unlicense)\n· yt-dlp-ejs (Unlicense / ISC / MIT)\n· Chaquopy (MIT)\n· AndroidX / Jetpack Compose / Material3 (Apache-2.0)\n· FFmpeg 9.0.3: LGPL-2.1+, shipped as a separate executable that only remuxes / merges, never re-encodes (Copyright (c) 2000-2026 the FFmpeg developers; source: ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz)\n· LXGW WenKai Lite, Hanken Grotesk fonts: SIL OFL 1.1\n\nPlatform names and icons are trademarks of their owners, used only to identify platforms; this app is not affiliated with them.\nFor personal study, research and backup of content you have the right to use only. DRM content is not supported.</string>
+
+    <string name="notif_channel">Downloads</string>
+    <string name="notif_preparing">Getting ready…</string>
+    <string name="notif_parsing">Reading the link…</string>
+    <string name="engine_loading">Preparing the engine…</string>
+    <string name="engine_ready">Engine yt-dlp %1$s · MIT open source</string>
+</resources>

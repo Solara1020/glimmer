@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">拾光</string>
+    <string name="share_label">用拾光下載</string>
+    <string name="tagline">把喜歡的影片，好好收起來</string>
+
+    <string name="greeting_morning">早安</string>
+    <string name="greeting_afternoon">下午好</string>
+    <string name="greeting_evening">傍晚好</string>
+    <string name="greeting_night">夜深了</string>
+    <string name="greeting_morning_named">早安，%1$s</string>
+    <string name="greeting_afternoon_named">下午好，%1$s</string>
+    <string name="greeting_evening_named">傍晚好，%1$s</string>
+    <string name="greeting_night_named">夜深了，%1$s</string>
+    <string-array name="greeting_lines_morning">
+        <item>新的一天，先把喜歡的影片收進口袋。</item>
+        <item>慢慢來，今天也會有好東西值得收藏。</item>
+        <item>把喜歡的影片好好收起來，今天也順順利利。</item>
+    </string-array>
+    <string-array name="greeting_lines_afternoon">
+        <item>午後犯困？先存個影片，晚上慢慢看。</item>
+        <item>陽光正好，喜歡的就順手收起來吧。</item>
+        <item>一杯水，一條連結，剩下的交給我。</item>
+    </string-array>
+    <string-array name="greeting_lines_evening">
+        <item>忙完一天啦，把喜歡的影片留到睡前看。</item>
+        <item>晚上好，今天想收點什麼？</item>
+        <item>天黑了，喜歡的影片記得存好。</item>
+    </string-array>
+    <string-array name="greeting_lines_night">
+        <item>夜深了，早點休息；影片我幫你收著。</item>
+        <item>還不睡呀？收完這一個就去休息吧。</item>
+        <item>晚安之前，把喜歡的先存下來。</item>
+    </string-array>
+
+    <string name="theme_soda">汽水粉</string>
+    <string name="theme_mint">薄荷青</string>
+    <string name="theme_sky">晴空藍</string>
+    <string name="theme_grape">葡萄汽水</string>
+    <string name="theme_peach">蜜桃橘</string>
+    <string name="theme_lemon">檸檬蘇打</string>
+
+    <string name="tab_home">首頁</string>
+    <string name="tab_files">檔案</string>
+    <string name="tab_settings">設定</string>
+
+    <string name="home_hint">貼上影片連結，自動辨識並下載…</string>
+    <string name="home_audio_only">只要聲音</string>
+    <string name="home_download">下載</string>
+    <string name="home_clear_finished">清除已結束</string>
+    <string name="home_hero_sub">複製連結回來，點一下貼上就行；自動選最高畫質</string>
+    <string name="clip_hint">剪貼簿裡有連結，點一下下載</string>
+    <string name="clip_hint_host">剪貼簿裡有 %1$s 的連結，點一下下載</string>
+    <string name="toast_clipboard_empty">剪貼簿裡沒有文字，先去複製影片連結</string>
+    <string name="toast_no_link">沒找到可下載的連結，複製完整的分享連結再試</string>
+
+    <string name="task_parsing">正在解析連結…</string>
+    <string name="task_queued">排隊中…</string>
+    <string name="task_merging">正在合併…</string>
+    <string name="task_cancelled">已取消</string>
+    <string name="task_retry">重試</string>
+    <string name="task_open">開啟</string>
+    <string name="task_share">分享</string>
+    <string name="task_remove">移除</string>
+    <string name="task_cancel">取消</string>
+    <string name="task_done">已下載</string>
+    <string name="task_done_saved">已儲存到%1$s</string>
+    <string name="kind_music">音樂</string>
+    <string name="kind_download">下載</string>
+    <string name="kind_album">相簿</string>
+
+    <string name="files_fav">收藏</string>
+    <string name="files_unfav">取消收藏</string>
+    <string name="files_empty_fav">還沒有收藏</string>
+    <string name="files_empty_title">還沒有下載好的檔案</string>
+    <string name="files_empty_sub">回到首頁貼上影片連結，下載好的影片和音訊會出現在這裡</string>
+    <string name="files_action_open">開啟</string>
+    <string name="files_action_share">分享</string>
+    <string name="files_action_delete">刪除</string>
+    <string name="files_delete_title">刪除這個檔案？</string>
+    <string name="files_delete_text">手機裡的檔案和這筆記錄都會被刪除，刪了就找不回來。</string>
+    <string name="time_just_now">剛剛</string>
+    <string name="time_minutes_ago">%1$d 分鐘前</string>
+    <string name="time_hours_ago">%1$d 小時前</string>
+    <string name="time_yesterday">昨天</string>
+
+    <string name="settings_group_look">外觀</string>
+    <string name="settings_group_about">關於</string>
+    <string name="settings_dark_mode">淺色 / 深色</string>
+    <string name="settings_palette">主題配色</string>
+    <string name="settings_nickname">首頁怎麼稱呼你</string>
+    <string name="settings_nickname_empty">未設定：問候語裡不帶名字</string>
+    <string name="settings_nickname_title">首頁該怎麼稱呼你？</string>
+    <string name="settings_nickname_hint">例如：小明（留空則不顯示名字）</string>
+    <string name="settings_nickname_tip">只存在本機，用來在首頁問候你</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_engine">解析引擎</string>
+    <string name="settings_license">開源授權</string>
+    <string name="settings_license_sum">MIT · 第三方元件</string>
+    <string name="settings_footer">Glimmer %1$s · 免費、無廣告、不收集資料。以 MIT 授權開源。</string>
+    <string name="mode_system">跟隨系統</string>
+    <string name="mode_light">淺色</string>
+    <string name="mode_dark">深色</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_save">儲存</string>
+    <string name="common_ok">知道了</string>
+    <string name="license_body">Glimmer（拾光）%1$s\n\n本應用以 MIT 授權開源。\n\n第三方元件：\n· yt-dlp（Unlicense）\n· yt-dlp-ejs（Unlicense / ISC / MIT）\n· Chaquopy（MIT）\n· AndroidX / Jetpack Compose / Material3（Apache-2.0）\n· FFmpeg 9.0.3：LGPL-2.1+，作為獨立可執行檔只做換封裝 / 合併，不重新編碼（Copyright (c) 2000-2026 the FFmpeg developers；原始碼來自 ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz）\n· 霞鶩文楷 Lite、Hanken Grotesk 字型：SIL OFL 1.1\n\n各平台名稱與圖示是其各自商標，僅用於標識對應平台，本應用與各平台沒有關聯。\n僅供個人學習、研究與備份本人依法享有權利或已取得授權的內容；不支援 DRM 內容。</string>
+
+    <string name="notif_channel">下載進度</string>
+    <string name="notif_preparing">正在準備下載…</string>
+    <string name="notif_parsing">正在解析連結…</string>
+    <string name="engine_loading">正在準備解析引擎…</string>
+    <string name="engine_ready">解析引擎 yt-dlp %1$s · MIT 開源</string>
+</resources>

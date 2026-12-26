@@ -35,6 +35,12 @@
 - **照片主题**：设置 → 外观 → 主题配色 → 「照片主题」，从相册选一张照片（系统 Photo Picker，免存储权限）→ **手动拖动 / 双指缩放裁切**（裁切框自动按屏幕比例，把不喜欢的部分移出框外）→ 照片轻模糊铺满整个应用 + 半透明卡片 + 从照片自适应提取配色；亮照片自动用浅色样式、暗照片自动用深色样式（「跟随系统」即自适应），也可手动切浅/深；可随时更换或移除
 - 首页剪贴板链接提示：从别的 App 复制链接切回拾光，输入框上方提示「剪贴板里有 xx 的链接」，点一下直接下载（只在本机判断、不上传）
 
+### 小拾（内置 Agent，AI 助手）
+- 底部导航常驻「小拾」入口；默认关闭，在 设置 → 小拾 打开总开关、填 **OpenAI 兼容接口地址 / API Key / 模型名**（Key 只存本机、界面只显示尾号），带「测试连接」；不内置任何 Key，请求直连用户填的地址
+- 对话页：气泡对话、示例句、思考中、清空、本机提示气泡、错误行；对话存本机 `ai_chat.json`；未开启时是引导页（去设置开启）
+- **本地意图兜底**（不依赖模型和网络，没配 Key 也能用）：消息里带链接 → 下载；说「导出最近一个视频的关键帧 / 音频」「我最近下载了什么」→ 本机直接执行并回提示（简中 / 繁中 / English 常见说法都认；问句如「怎么导出音频？」不执行，交给模型回答）
+- **模型 function calling**：工具 `download_link` / `export_keyframes` / `export_audio` / `list_downloads`（带 JSON Schema、统一 `{ok,isError,text}` 结果、失败给原因与下一步）；最多来回 5 轮；接口不认 tools 时自动退回普通对话；`finish_reason=length` 截断时本轮工具全拒；同轮去重不重复提交/导出
+
 ### 其他
 - 检查更新：**自动 + 手动**。启动 4 秒后静默检查一次，之后每天最多一次（设置里可关）；发现新版弹轻提示（更新内容/大小/立即下载/稍后再说/跳过此版本，跳过同版本不再自动提醒）；读取仓库 `update/latest.json`（jsDelivr / gh-proxy / ghproxy.net / raw 四个入口依次尝试），「立即下载」走镜像直链，也可打开发布页；设置里显示上次检查时间
 - 多语言：简体中文 / 繁體中文 / English（`values` + `values-b+zh+Hant` + `values-en`，应用名 拾光 / Glimmer）
@@ -45,7 +51,7 @@
 - B 站增强（扫码登录/Cookie、4K/HDR/杜比/8K、字幕、分 P/合集选择；yt-dlp 已能下 1080P 及以下）
 - 抖音图文/实况、小红书图文、微博多视频、合集展开等平台特化
 - 通用网页嗅探（WebView 隐藏嗅探 + 反检测 + 过盾，见 `docs/`）、网盘 / Telegram / BT（后续用宽松许可库或自写补）
-- 小拾（可选 AI 助手）、保存位置/画质/字幕/HDR/流量保护等高级设置
+- MCP 服务（让 Codex / Claude Code 等 AI 工具经 MCP 调用拾光解析下载；两段式确认、Cookie 不出本机）；保存位置/画质/字幕/HDR/流量保护等高级设置
 - 霞鹜文楷标题字体（OFL，注意 RFN 改名）、开屏动画、R8 + Baseline Profile、Windows 客户端
 
 ## 构建（Android）
@@ -78,7 +84,9 @@ android/                                    Android 工程（包名 app.glimmer.
     DownloadService.kt                      下载前台服务（dataSync）进度通知
     PlaybackService.kt / PlayerHub.kt       播放后台服务（MediaSessionService）/ MediaController 连接
     PhotoTheme.kt                           照片主题：读图/裁切/取色/模糊背景/持久化
-    Updater.kt                              检查更新（多入口读 latest.json）
+    Updater.kt                              检查更新（多入口读 latest.json；自动每日一次 + 手动）
+    MiniJson.kt / AiClient.kt / AgentTools.kt / AiController.kt  小拾：JSON、OpenAI 兼容接口、工具层与本地意图、对话状态
+    ui/XiaoshiScreen.kt                     小拾对话页（未开启引导 / 欢迎 / 气泡 / 输入栏）
     MediaStoreSaver.kt / LibraryDb.kt       发布到媒体库（含重命名、关键帧保存）/ SQLite 文件库
     AudioExport.kt / Keyframes.kt           导出音频（FFmpeg 取音轨）/ 导出 9 张关键帧
     Greetings.kt / LinkRules.kt             时段问候洗牌袋 / 链接规则（纯 Kotlin，可单测）

@@ -215,7 +215,8 @@
         <item>Privacy and open source\nNo data collection, no ads, no account; links and files stay on your device. Open source under MIT on GitHub: Solara1020/glimmer.</item>
     
         <item>Built-in player\nTap a video or audio card in Files, or tap Open, to play it in Glimmer’s built-in player: speed control, mute and landscape fullscreen. While a video plays, going home drops it into a picture-in-picture window; audio keeps playing in the background with notification and lock-screen controls. To use another player, choose Open with another app in the menu.</item>
-        <item>Turn a photo into a theme\nSettings → Appearance → Colour theme: tap Photo theme, pick a photo, then drag and zoom to crop it (the frame matches your screen). The finished photo fills the app with a soft blur, cards turn translucent and colours are adapted from the photo. Bright photos use the light style, dark photos the dark style, and you can still switch Light / Dark above; change or remove it any time.</item></string-array>
+        <item>Turn a photo into a theme\nSettings → Appearance → Colour theme: tap Photo theme, pick a photo, then drag and zoom to crop it (the frame matches your screen). The finished photo fills the app with a soft blur, cards turn translucent and colours are adapted from the photo. Bright photos use the light style, dark photos the dark style, and you can still switch Light / Dark above; change or remove it any time.</item>
+        <item>Xiaoshi (AI assistant)\nSettings → Xiaoshi: turn on Enable Xiaoshi, enter an OpenAI-compatible API URL (e.g. https://api.openai.com/v1), your API key (stored on this device only) and a model name, then tap Test connection. Xiaoshi then appears in the bottom bar: send a link to download it automatically, or say “export audio from the latest video”, “export keyframes”, “what did I download recently”. These local commands work even without a key; it is off by default and you bring your own key.</item></string-array>
 
     <string name="license_body">Glimmer %1$s\n\nThis app is open source under the MIT License.\n\nThird-party components:\n· yt-dlp (Unlicense)\n· yt-dlp-ejs (Unlicense / ISC / MIT)\n· Chaquopy (MIT)\n· AndroidX / Jetpack Compose / Material3 (Apache-2.0)\n· Media3 / ExoPlayer, AndroidX Palette (Apache-2.0)\n· FFmpeg 9.0.3: LGPL-2.1+, shipped as a separate executable that only remuxes / merges, never re-encodes (Copyright (c) 2000-2026 the FFmpeg developers; source: ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz)\n\nPlatform names and icons are trademarks of their owners, used only to identify platforms; this app is not affiliated with them.\nFor personal study, research and backup of content you have the right to use only. DRM content is not supported.</string>
 
@@ -246,4 +247,51 @@
     <string name="settings_auto_update_sum">Checks at most once a day after launch and tells you about new versions</string>
     <string name="settings_last_check">Last checked: %1$s</string>
     <string name="update_skip_version">Skip this version</string>
+
+    <!-- 小拾（内置 Agent） -->
+    <string name="tab_ai">Xiaoshi</string>
+    <string name="ai_header_sub">The little helper living in Glimmer</string>
+    <string name="ai_off_title">Xiaoshi is off</string>
+    <string name="ai_off_body">Turn it on to send links or requests straight to Xiaoshi: download videos, export audio or keyframes, and ask questions.\nBring your own API key for an OpenAI-compatible API — it stays on this device.</string>
+    <string name="ai_go_settings">Turn it on in Settings</string>
+    <string name="ai_need_config">No API URL, key or model yet. Local commands still work without them: send a link to download, export audio or keyframes, ask what you saved.</string>
+    <string name="ai_clear">Clear</string>
+    <string name="ai_welcome_title">Hi, I’m Xiaoshi</string>
+    <string name="ai_welcome_body">Send me a video link or a request: I can download it, export audio or keyframes, and show what you’ve saved recently.</string>
+    <string name="ai_input_hint">Say something to Xiaoshi, or paste a link…</string>
+    <string name="ai_thinking">Xiaoshi is thinking…</string>
+    <string name="ai_err_not_configured">Not set up yet: go to Settings → Xiaoshi and fill in the API URL, API key and model.</string>
+    <string name="ai_err_local_only">Xiaoshi isn’t set up yet, so “%1$s” was only run on this device. To chat, go to Settings → Xiaoshi and fill in the URL, key and model.</string>
+    <string name="ai_err_truncated">Xiaoshi’s reply hit the length limit, so those tool calls were skipped and it’s being asked to try again.</string>
+    <string name="ai_err_loop">Xiaoshi went back and forth a few times without a reply, so it stopped. Try saying it another way.</string>
+    <string name="ai_err_empty_reply">(AI returned no text)</string>
+    <string name="settings_group_ai">Xiaoshi (AI assistant)</string>
+    <string name="settings_ai_enable">Enable Xiaoshi</string>
+    <string name="settings_ai_enable_sum">Adds Xiaoshi to the bottom bar; off by default</string>
+    <string name="settings_ai_url">API base URL</string>
+    <string name="settings_ai_url_empty">Not set, e.g. https://api.openai.com/v1</string>
+    <string name="settings_ai_key">API key</string>
+    <string name="settings_ai_key_empty">Not set</string>
+    <string name="settings_ai_key_set">Set (ends in %1$s)</string>
+    <string name="settings_ai_key_hint">Paste your API key (stored on this device only)</string>
+    <string name="settings_ai_model">Model</string>
+    <string name="settings_ai_model_empty">Not set, e.g. gpt-4o-mini, deepseek-chat</string>
+    <string name="settings_ai_test">Test connection</string>
+    <string name="settings_ai_test_sum">Check whether the URL, key and model work</string>
+    <string name="settings_ai_test_busy">Testing connection…</string>
+    <string name="settings_ai_test_incomplete">Fill in the API URL, API key and model first</string>
+    <string name="settings_ai_test_ok">Connected: %1$s replied “%2$s”</string>
+    <string name="settings_ai_test_fail">Connection failed: %1$s</string>
+    <string name="settings_ai_privacy">Bring your own API key for any OpenAI-compatible API (OpenAI, DeepSeek, Qwen, Kimi, etc.). It stays on this device and requests go straight to the URL you set, never through Glimmer’s servers.</string>
+    <string name="settings_ai_edit_url_title">API base URL</string>
+    <string name="settings_ai_edit_key_title">API key</string>
+    <string name="settings_ai_edit_model_title">Model name</string>
+    <string name="settings_ai_edit_url_hint">e.g. https://api.openai.com/v1</string>
+    <string name="settings_ai_edit_model_hint">e.g. gpt-4o-mini, deepseek-chat</string>
+    <string-array name="ai_examples">
+        <item>Export audio from my latest video</item>
+        <item>Export keyframes from the latest video</item>
+        <item>What did I download recently?</item>
+        <item>How do I export audio in Files?</item>
+    </string-array>
 </resources>

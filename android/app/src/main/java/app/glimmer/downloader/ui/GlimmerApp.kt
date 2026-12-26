@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Settings
@@ -77,9 +78,11 @@ fun GlimmerApp() {
         if (tab == "home") AppController.refreshClock()
         if (tab == "files") AppController.reloadHistory()
     }
-    // 「重新解析」等请求回首页
+    // 「重新解析」等请求回首页；小拾「去设置」跳到设置
     val ht = AppController.homeTick
     LaunchedEffect(ht) { if (ht > 0) tab = "home" }
+    val st = AppController.settingsTick
+    LaunchedEffect(st) { if (st > 0) tab = "settings" }
 
     Box(Modifier.fillMaxSize().background(P.bg)) {
         if (photoOn) PhotoBackdrop(photo!!)
@@ -89,6 +92,7 @@ fun GlimmerApp() {
                 NavigationBar(containerColor = P.surface, tonalElevation = 0.dp) {
                     listOf(
                         Triple("home", R.string.tab_home, Icons.Rounded.Home),
+                        Triple("ai", R.string.tab_ai, Icons.Rounded.AutoAwesome),
                         Triple("files", R.string.tab_files, Icons.Rounded.Folder),
                         Triple("settings", R.string.tab_settings, Icons.Rounded.Settings),
                     ).forEach { (key, res, icon) ->
@@ -109,6 +113,7 @@ fun GlimmerApp() {
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
                 when (tab) {
+                    "ai" -> XiaoshiScreen()
                     "files" -> FilesScreen()
                     "settings" -> SettingsScreen()
                     else -> HomeScreen()

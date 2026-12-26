@@ -78,6 +78,8 @@ object AppController {
     private var bannerJob: Job? = null
     var homeTick by mutableIntStateOf(0)
         private set
+    var settingsTick by mutableIntStateOf(0)
+        private set
     var exportBusy by mutableStateOf("")
         private set
 
@@ -133,6 +135,7 @@ object AppController {
         initialized = true
         app = application
         db = LibraryDb(application)
+        AiController.init(application)
         val p = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
         photoTheme = runCatching { PhotoThemeStore.load(app) }.getOrNull()
         themeMode = p.getString("theme_mode", "system")?.takeIf { it == "system" || it == "light" || it == "dark" } ?: "system"
@@ -270,6 +273,11 @@ object AppController {
 
     fun requestHome() { homeTick++ }
 
+    fun requestSettings() { settingsTick++ }
+
+    /** 给工具层（小拾）用的 Application Context */
+    internal fun appContext(): Context = app
+
     fun shareApp(ctx: Context) {
         val text = ctx.getString(R.string.share_app_text, REPO_URL)
         runCatching {
@@ -316,6 +324,27 @@ object AppController {
         if (item.url.isBlank()) { notify(app.getString(R.string.banner_no_url)); return }
         submit(item.url)
         requestHome()
+    }
+
+    /** 供小拾工具层等待结果的导出（不弹横幅）；有别的导出在跑返回 false / -1 */
+    internal suspend fun exportAudioAwait(item: HistoryItem): Boolean {
+        if (exportBusy.isNotEmpty()) return false
+        exportBusy = "audio"
+        return try {
+            withContext(Dispatchers.IO) { runCatching { AudioExport.export(app, item) }.getOrDefault(false) }
+        } finally {
+            exportBusy = ""
+        }
+    }
+
+    internal suspend fun exportKeyframesAwait(item: HistoryItem): Int {
+        if (exportBusy.isNotEmpty()) return -1
+        exportBusy = "frames"
+        return try {
+            withContext(Dispatchers.IO) { runCatching { Keyframes.export(app, item) }.getOrDefault(0) }
+        } finally {
+            exportBusy = ""
+        }
     }
 
     // ---------------------------------------------------------------- 照片主题

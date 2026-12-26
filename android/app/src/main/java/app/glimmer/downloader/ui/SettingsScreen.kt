@@ -29,8 +29,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Autorenew
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.SmartToy
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Edit
@@ -71,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import app.glimmer.downloader.AiController
 import app.glimmer.downloader.AppController
 import app.glimmer.downloader.R
 import app.glimmer.downloader.ui.theme.Glimmer
@@ -90,6 +96,8 @@ fun SettingsScreen() {
     var editName by remember { mutableStateOf(false) }
     var showLicense by remember { mutableStateOf(false) }
     var showHelp by remember { mutableStateOf(false) }
+    var aiEdit by remember { mutableStateOf("") }
+    var aiDraft by remember { mutableStateOf("") }
     val versionName = remember {
         runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "0.2.1"
     }
@@ -242,6 +250,64 @@ fun SettingsScreen() {
         }
         Spacer(Modifier.height(18.dp))
 
+        // ---------------------------------------------------------------- 小拾（AI 助手）
+        SectionTitle(stringResource(R.string.settings_group_ai))
+        SettingsCard {
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 4.dp)) {
+                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.AutoAwesome, null, tint = P.text2, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.settings_ai_enable), fontSize = 15.sp, color = P.text)
+                        Text(stringResource(R.string.settings_ai_enable_sum), fontSize = 12.sp, color = P.text3, lineHeight = 17.sp)
+                    }
+                    Switch(
+                        checked = AiController.enabled,
+                        onCheckedChange = { AiController.updateEnabled(it) },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = P.onAccent, checkedTrackColor = P.accent,
+                            uncheckedThumbColor = P.text3, uncheckedTrackColor = P.subtle, uncheckedBorderColor = P.border,
+                        ),
+                    )
+                }
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.Link,
+                    title = stringResource(R.string.settings_ai_url),
+                    subtitle = AiController.baseUrl.ifBlank { stringResource(R.string.settings_ai_url_empty) },
+                    onClick = { aiDraft = AiController.baseUrl; aiEdit = "url" },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.Key,
+                    title = stringResource(R.string.settings_ai_key),
+                    subtitle = if (AiController.apiKey.isBlank()) stringResource(R.string.settings_ai_key_empty)
+                               else stringResource(R.string.settings_ai_key_set, AiController.apiKey.takeLast(4)),
+                    onClick = { aiDraft = AiController.apiKey; aiEdit = "key" },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.SmartToy,
+                    title = stringResource(R.string.settings_ai_model),
+                    subtitle = AiController.model.ifBlank { stringResource(R.string.settings_ai_model_empty) },
+                    onClick = { aiDraft = AiController.model; aiEdit = "model" },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.Wifi,
+                    title = stringResource(R.string.settings_ai_test),
+                    subtitle = if (AiController.testBusy) stringResource(R.string.settings_ai_test_busy) else stringResource(R.string.settings_ai_test_sum),
+                    onClick = { AiController.test() },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                Text(
+                    stringResource(R.string.settings_ai_privacy), fontSize = 11.sp, lineHeight = 17.sp, color = P.text3,
+                    modifier = Modifier.padding(top = 10.dp, bottom = 10.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+
         // ---------------------------------------------------------------- 关于
         SectionTitle(stringResource(R.string.settings_group_about))
         SettingsCard {
@@ -334,6 +400,44 @@ fun SettingsScreen() {
         Spacer(Modifier.height(16.dp))
     }
 
+    if (aiEdit.isNotEmpty()) {
+        val titleRes = when (aiEdit) {
+            "url" -> R.string.settings_ai_edit_url_title
+            "key" -> R.string.settings_ai_edit_key_title
+            else -> R.string.settings_ai_edit_model_title
+        }
+        val hintRes = when (aiEdit) {
+            "url" -> R.string.settings_ai_edit_url_hint
+            "key" -> R.string.settings_ai_key_hint
+            else -> R.string.settings_ai_edit_model_hint
+        }
+        AlertDialog(
+            onDismissRequest = { aiEdit = "" },
+            containerColor = P.surface, shape = RoundedCornerShape(22.dp),
+            title = { Text(stringResource(titleRes), color = P.text, fontSize = 18.sp) },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        value = aiDraft, onValueChange = { aiDraft = it }, singleLine = true,
+                        placeholder = { Text(stringResource(hintRes), color = P.text4) },
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(stringResource(R.string.settings_ai_privacy), fontSize = 11.sp, lineHeight = 17.sp, color = P.text3)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    when (aiEdit) {
+                        "url" -> AiController.updateBaseUrl(aiDraft)
+                        "key" -> AiController.updateApiKey(aiDraft)
+                        else -> AiController.updateModel(aiDraft)
+                    }
+                    aiEdit = ""
+                }) { Text(stringResource(R.string.common_save), color = P.accent) }
+            },
+            dismissButton = { TextButton(onClick = { aiEdit = "" }) { Text(stringResource(R.string.common_cancel), color = P.text2) } },
+        )
+    }
     if (editName) {
         var name by remember { mutableStateOf(AppController.nickname) }
         AlertDialog(

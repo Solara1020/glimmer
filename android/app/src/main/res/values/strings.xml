@@ -226,7 +226,8 @@
         <item>隐私与开源\n不收集数据、无广告、无账号；链接和文件只在本机处理。本项目以 MIT 开源，源码在 GitHub：Solara1020/glimmer。</item>
     
         <item>内置播放器\n在「文件」页点视频或音频卡片，或点「打开」，就会用拾光内置播放器播放：支持倍速、静音、横屏全屏；视频播放时回到桌面会自动进入画中画小窗，音频切到后台会继续播放，通知栏和锁屏可以控制。想用别的播放器，在菜单里选「用其他应用打开」。</item>
-        <item>把照片变成主题\n设置 → 外观 → 主题配色：点「照片主题」，选一张照片后可以手动拖动、缩放来裁切（裁切框按你屏幕的比例）；完成后照片会轻模糊铺满整个应用，卡片半透明，配色从照片里自适应提取。亮照片自动用浅色样式、暗照片用深色样式，也可以在上面的「浅色 / 深色」手动切换；随时可以更换或移除。</item></string-array>
+        <item>把照片变成主题\n设置 → 外观 → 主题配色：点「照片主题」，选一张照片后可以手动拖动、缩放来裁切（裁切框按你屏幕的比例）；完成后照片会轻模糊铺满整个应用，卡片半透明，配色从照片里自适应提取。亮照片自动用浅色样式、暗照片用深色样式，也可以在上面的「浅色 / 深色」手动切换；随时可以更换或移除。</item>
+        <item>小拾（AI 助手）\n设置 → 小拾：打开「启用小拾」，填接口地址（OpenAI 兼容，例如 https://api.openai.com/v1）、API Key（只存本机）和模型名，点「测试连接」。之后底部会出现「小拾」：把链接发给它会自动下载，也能说「导出最近一个视频的音频」「导出关键帧」「我最近下载了什么」。没配 Key 也能用这些本机命令；默认关闭，Key 由你自己准备。</item></string-array>
 
     <string name="license_body">Glimmer（拾光）%1$s\n\n本应用以 MIT 许可开源。\n\n第三方组件：\n· yt-dlp（Unlicense）\n· yt-dlp-ejs（Unlicense / ISC / MIT）\n· Chaquopy（MIT）\n· AndroidX / Jetpack Compose / Material3（Apache-2.0）\n· Media3 / ExoPlayer、AndroidX Palette（Apache-2.0）\n· FFmpeg 9.0.3：LGPL-2.1+，作为独立可执行文件只做换封装 / 合并，不重新编码（Copyright (c) 2000-2026 the FFmpeg developers；源码来自 ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz）\n\n各平台名称与图标是其各自商标，仅用于标识对应平台，本应用与各平台没有关联。\n仅供个人学习、研究与备份本人依法享有权利或已取得授权的内容；不支持 DRM 内容。</string>
 
@@ -258,4 +259,51 @@
     <string name="settings_auto_update_sum">启动后每天最多检查一次，有新版会提示</string>
     <string name="settings_last_check">上次检查：%1$s</string>
     <string name="update_skip_version">跳过此版本，不再自动提醒</string>
+
+    <!-- 小拾（内置 Agent） -->
+    <string name="tab_ai">小拾</string>
+    <string name="ai_header_sub">住在拾光里的小助手</string>
+    <string name="ai_off_title">小拾还没开启</string>
+    <string name="ai_off_body">开启后可以把链接或需求直接发给小拾：帮你下载、导出音频/关键帧，还能回答问题。\n需要你自己准备一个 OpenAI 兼容接口的 API Key，只存在这台手机里。</string>
+    <string name="ai_go_settings">去设置开启</string>
+    <string name="ai_need_config">还没填接口地址、Key 和模型；不填也能用本机命令：发链接下载、导出音频/关键帧、查下载记录</string>
+    <string name="ai_clear">清空</string>
+    <string name="ai_welcome_title">嗨，我是小拾</string>
+    <string name="ai_welcome_body">把视频链接或需求发给我：我可以帮你下载、导出音频/关键帧，也能看看你最近下载了什么。</string>
+    <string name="ai_input_hint">和小拾说点什么，或粘贴链接…</string>
+    <string name="ai_thinking">小拾正在想…</string>
+    <string name="ai_err_not_configured">还没配置好：请到 设置 → 小拾 填写接口地址、API Key 和模型名称</string>
+    <string name="ai_err_local_only">小拾还没配置好，所以只在本机执行了「%1$s」；想聊天请到 设置 → 小拾 填写接口地址、Key 和模型</string>
+    <string name="ai_err_truncated">小拾的回答太长被截断了，这次的工具调用没有执行，已经让它重新来一次。</string>
+    <string name="ai_err_loop">小拾来回试了几次也没给出回答，先停下来了。换个说法再试一次看看。</string>
+    <string name="ai_err_empty_reply">（AI 没有返回内容）</string>
+    <string name="settings_group_ai">小拾（AI 助手）</string>
+    <string name="settings_ai_enable">启用小拾</string>
+    <string name="settings_ai_enable_sum">开启后底部出现小拾入口；默认关闭</string>
+    <string name="settings_ai_url">接口地址</string>
+    <string name="settings_ai_url_empty">未填写，例如 https://api.openai.com/v1</string>
+    <string name="settings_ai_key">API Key</string>
+    <string name="settings_ai_key_empty">未填写</string>
+    <string name="settings_ai_key_set">已填写（尾号 %1$s）</string>
+    <string name="settings_ai_key_hint">粘贴你的 API Key（只存在本机）</string>
+    <string name="settings_ai_model">模型</string>
+    <string name="settings_ai_model_empty">未填写，例如 gpt-4o-mini、deepseek-chat</string>
+    <string name="settings_ai_test">测试连接</string>
+    <string name="settings_ai_test_sum">试一下地址、Key、模型能不能用</string>
+    <string name="settings_ai_test_busy">正在测试连接…</string>
+    <string name="settings_ai_test_incomplete">先把接口地址、API Key 和模型都填上</string>
+    <string name="settings_ai_test_ok">连接成功：%1$s 回复「%2$s」</string>
+    <string name="settings_ai_test_fail">连接失败：%1$s</string>
+    <string name="settings_ai_privacy">需要你自己准备 OpenAI 兼容接口的 API Key（OpenAI、DeepSeek、通义千问、Kimi 等），只存在本机；请求直接发给你填的地址，不经过拾光的服务器。</string>
+    <string name="settings_ai_edit_url_title">填写接口地址</string>
+    <string name="settings_ai_edit_key_title">填写 API Key</string>
+    <string name="settings_ai_edit_model_title">填写模型名</string>
+    <string name="settings_ai_edit_url_hint">例如 https://api.openai.com/v1</string>
+    <string name="settings_ai_edit_model_hint">例如 gpt-4o-mini、deepseek-chat</string>
+    <string-array name="ai_examples">
+        <item>把最近下载的视频导出音频</item>
+        <item>导出最近一个视频的关键帧</item>
+        <item>我最近下载了什么</item>
+        <item>怎么用文件页导出音频？</item>
+    </string-array>
 </resources>

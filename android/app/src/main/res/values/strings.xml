@@ -252,4 +252,10 @@
     <string name="photo_theme_applied">照片主题已应用</string>
     <string name="photo_theme_failed">照片处理失败，换一张试试</string>
     <string name="photo_load_failed">读不出这张照片，换一张试试</string>
+
+    <!-- 自动检查更新 -->
+    <string name="settings_auto_update">自动检查更新</string>
+    <string name="settings_auto_update_sum">启动后每天最多检查一次，有新版会提示</string>
+    <string name="settings_last_check">上次检查：%1$s</string>
+    <string name="update_skip_version">跳过此版本，不再自动提醒</string>
 </resources>

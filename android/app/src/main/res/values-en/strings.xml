@@ -240,4 +240,10 @@
     <string name="photo_theme_applied">Photo theme applied</string>
     <string name="photo_theme_failed">Couldn’t build the theme. Try another photo.</string>
     <string name="photo_load_failed">Couldn’t read that photo. Try another one.</string>
+
+    <!-- 自动检查更新 -->
+    <string name="settings_auto_update">Check for updates automatically</string>
+    <string name="settings_auto_update_sum">Checks at most once a day after launch and tells you about new versions</string>
+    <string name="settings_last_check">Last checked: %1$s</string>
+    <string name="update_skip_version">Skip this version</string>
 </resources>

@@ -32,8 +32,19 @@ object Updater {
         "https://raw.githubusercontent.com/Solara1020/glimmer/main/update/latest.json",
     )
 
+    /** 自动检查间隔：24 小时 */
+    const val AUTO_CHECK_INTERVAL_MS = 24L * 60 * 60 * 1000
+
     /** 纯逻辑：latest 的 versionCode 是否比当前大 */
     fun isNewer(latestCode: Int, currentCode: Int): Boolean = latestCode > currentCode
+
+    /** 纯逻辑：是否到了自动检查的时间（开关开着 + 从未检查过或距上次 ≥ 24 小时） */
+    fun shouldAutoCheck(enabled: Boolean, nowMs: Long, lastCheckMs: Long): Boolean =
+        enabled && (lastCheckMs <= 0L || nowMs - lastCheckMs >= AUTO_CHECK_INTERVAL_MS)
+
+    /** 纯逻辑：是否弹更新提示（比当前新；自动检查跳过用户已忽略的版本；手动检查总会弹） */
+    fun shouldPrompt(info: Info, currentCode: Int, manual: Boolean, ignoredCode: Int): Boolean =
+        isNewer(info.versionCode, currentCode) && (manual || info.versionCode != ignoredCode)
 
     /** 纯逻辑：镜像优先的 APK 直链（mirrored=false 为 GitHub 原始链接） */
     fun apkUrl(info: Info, mirrored: Boolean = true): String {

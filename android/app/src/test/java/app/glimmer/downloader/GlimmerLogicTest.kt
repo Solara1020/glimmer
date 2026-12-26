@@ -133,6 +133,19 @@ class GlimmerLogicTest {
     }
 
     @Test
+    fun autoUpdateGatingAndPromptPolicy() {
+        assertFalse(Updater.shouldAutoCheck(false, 10_000L, 0L))
+        assertTrue(Updater.shouldAutoCheck(true, 10_000L, 0L))
+        assertFalse(Updater.shouldAutoCheck(true, 10_000L + 1000L, 10_000L))
+        assertTrue(Updater.shouldAutoCheck(true, 10_000L + Updater.AUTO_CHECK_INTERVAL_MS, 10_000L))
+        val info = Updater.Info(versionName = "0.3.0", versionCode = 3, apk = "Glimmer-v0.3.0-arm64.apk")
+        assertTrue(Updater.shouldPrompt(info, 2, manual = false, ignoredCode = 0))
+        assertFalse(Updater.shouldPrompt(info, 2, manual = false, ignoredCode = 3))
+        assertTrue(Updater.shouldPrompt(info, 2, manual = true, ignoredCode = 3))
+        assertFalse(Updater.shouldPrompt(info, 3, manual = true, ignoredCode = 0))
+    }
+
+    @Test
     fun playerTimeAndSpeedLabels() {
         assertEquals("0:00", fmtTime(0L))
         assertEquals("0:00", fmtTime(-5L))

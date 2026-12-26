@@ -6,8 +6,10 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.RectF
 import android.net.Uri
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -84,6 +86,22 @@ object AppController {
         private set
     var pipMode by mutableStateOf(false)
 
+    // 检查更新：手动 + 自动（启动后延迟 4s，每天最多一次；有新版弹轻提示）
+    var appVersionName by mutableStateOf("")
+        private set
+    var appVersionCode by mutableIntStateOf(0)
+        private set
+    var autoCheckUpdate by mutableStateOf(true)
+        private set
+    var lastUpdateCheck by mutableLongStateOf(0L)
+        private set
+    var updateChecking by mutableStateOf(false)
+        private set
+    var updateAvailable by mutableStateOf<Updater.Info?>(null)
+        private set
+    private var ignoredUpdateCode = 0
+    private var autoCheckStarted = false
+
     // 照片主题：已应用的 + 等待裁切的 + 读图/处理中
     var photoTheme by mutableStateOf<PhotoTheme?>(null)
         private set
@@ -123,11 +141,88 @@ object AppController {
         } ?: "soda"
         nickname = p.getString("nickname", "") ?: ""
         showOnboarding = !p.getBoolean("onboarded", false)
+        autoCheckUpdate = p.getBoolean("auto_check_update", true)
+        lastUpdateCheck = p.getLong("last_update_check", 0L)
+        ignoredUpdateCode = p.getInt("ignored_update_code", 0)
+        runCatching {
+            val pi = app.packageManager.getPackageInfo(app.packageName, 0)
+            appVersionName = pi.versionName ?: ""
+            appVersionCode = if (Build.VERSION.SDK_INT >= 28) pi.longVersionCode.toInt() else @Suppress("DEPRECATION") pi.versionCode
+        }
         scope.launch {
             val v = withContext(Dispatchers.IO) { Engine.ytdlpVersion(app) }
             ytdlpVersion = v
             reloadHistoryNow()
         }
+        // 自动检查更新：启动 4 秒后静默查一次（每天最多一次），不阻塞启动
+        if (!autoCheckStarted) {
+            autoCheckStarted = true
+            scope.launch {
+                delay(4000)
+                if (Updater.shouldAutoCheck(autoCheckUpdate, System.currentTimeMillis(), lastUpdateCheck)) {
+                    runUpdateCheck(manual = false)
+                }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- 检查更新（自动 + 手动）
+
+    fun updateAutoCheckUpdate(on: Boolean) {
+        autoCheckUpdate = on
+        app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putBoolean("auto_check_update", on).apply()
+        if (on) {
+            scope.launch {
+                delay(1200)
+                if (Updater.shouldAutoCheck(autoCheckUpdate, System.currentTimeMillis(), lastUpdateCheck)) {
+                    runUpdateCheck(manual = false)
+                }
+            }
+        }
+    }
+
+    /**
+     * 检查更新。manual=true（设置里点「检查更新」）时：失败横幅 / 已是最新横幅 / 始终弹新版窗；
+     * manual=false（自动）时：只在发现比当前新且没被忽略的版本时弹窗，其余静默。
+     */
+    fun runUpdateCheck(manual: Boolean) {
+        if (updateChecking || !initialized) return
+        updateChecking = true
+        scope.launch {
+            val info = runCatching { Updater.fetchLatest() }.getOrNull()
+            val now = System.currentTimeMillis()
+            lastUpdateCheck = now
+            app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putLong("last_update_check", now).apply()
+            updateChecking = false
+            if (info == null) {
+                if (manual) notify(app.getString(R.string.update_failed))
+                return@launch
+            }
+            if (Updater.shouldPrompt(info, appVersionCode, manual, ignoredUpdateCode)) {
+                updateAvailable = info
+            } else if (manual) {
+                notify(app.getString(R.string.update_latest))
+            }
+        }
+    }
+
+    /** 弹窗「稍后再说」：关掉本次提示；24 小时后的下次自动检查仍会检查 */
+    fun dismissUpdatePrompt() {
+        updateAvailable = null
+    }
+
+    /** 「跳过此版本，不再自动提醒」：自动检查不再为该版本弹窗（手动检查仍会显示；更新的版本照常提醒） */
+    fun skipUpdateVersion() {
+        val v = updateAvailable?.versionCode ?: return
+        ignoredUpdateCode = v
+        app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putInt("ignored_update_code", v).apply()
+        updateAvailable = null
+    }
+
+    /** 立即下载：打开镜像 APK 直链（浏览器下载，用户自己确认安装） */
+    fun downloadUpdate(info: Updater.Info) {
+        updateAvailable = null
+        openUrl(app, Updater.apkUrl(info))
     }
 
     // ---------------------------------------------------------------- 设置

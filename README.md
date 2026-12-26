@@ -36,7 +36,7 @@
 - 首页剪贴板链接提示：从别的 App 复制链接切回拾光，输入框上方提示「剪贴板里有 xx 的链接」，点一下直接下载（只在本机判断、不上传）
 
 ### 其他
-- 检查更新：读取仓库 `update/latest.json`（jsDelivr / gh-proxy / ghproxy.net / raw 四个入口依次尝试），有新版时展示更新内容与大小，「立即下载」走镜像直链，也可打开发布页
+- 检查更新：**自动 + 手动**。启动 4 秒后静默检查一次，之后每天最多一次（设置里可关）；发现新版弹轻提示（更新内容/大小/立即下载/稍后再说/跳过此版本，跳过同版本不再自动提醒）；读取仓库 `update/latest.json`（jsDelivr / gh-proxy / ghproxy.net / raw 四个入口依次尝试），「立即下载」走镜像直链，也可打开发布页；设置里显示上次检查时间
 - 多语言：简体中文 / 繁體中文 / English（`values` + `values-b+zh+Hant` + `values-en`，应用名 拾光 / Glimmer）
 - 解析引擎显示 yt-dlp 版本；开源许可弹窗（含 FFmpeg LGPL 声明，`assets/licenses/ffmpeg-LGPL.txt`）
 

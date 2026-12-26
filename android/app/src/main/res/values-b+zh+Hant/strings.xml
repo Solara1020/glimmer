@@ -240,4 +240,10 @@
     <string name="photo_theme_applied">照片主題已套用</string>
     <string name="photo_theme_failed">照片處理失敗，換一張試試</string>
     <string name="photo_load_failed">讀不出這張照片，換一張試試</string>
+
+    <!-- 自动检查更新 -->
+    <string name="settings_auto_update">自動檢查更新</string>
+    <string name="settings_auto_update_sum">啟動後每天最多檢查一次，有新版會提示</string>
+    <string name="settings_last_check">上次檢查：%1$s</string>
+    <string name="update_skip_version">略過此版本，不再自動提醒</string>
 </resources>

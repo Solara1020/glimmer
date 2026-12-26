@@ -1,10 +1,13 @@
 package app.glimmer.downloader
 
 import android.Manifest
+import android.app.PictureInPictureParams
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
+import android.util.Rational
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -32,13 +35,14 @@ class MainActivity : ComponentActivity() {
             }, 900)
         }
         setContent {
-            val dark = isDarkTheme(AppController.themeMode)
+            val photo = AppController.photoTheme
+            val dark = isDarkTheme(AppController.themeMode, AppController.palette, photo)
             LaunchedEffect(dark) {
                 val style = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
                             else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            GlimmerTheme(AppController.themeMode, AppController.palette) { GlimmerApp() }
+            GlimmerTheme(AppController.themeMode, AppController.palette, photo) { GlimmerApp() }
         }
     }
 
@@ -58,7 +62,32 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (!isInPictureInPictureMode) AppController.pipMode = false
         AppController.refreshClock()
         window.decorView.postDelayed({ if (!isFinishing && !isDestroyed) AppController.refreshClipboard() }, 600)
+    }
+
+    /** 播放视频时按 Home / 切到别的 App：自动进入画中画小窗，继续播放 */
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        val item = AppController.nowPlaying ?: return
+        if (item.audio || AppController.pipMode) return
+        if (Build.VERSION.SDK_INT < 26) return
+        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return
+        val c = PlayerHub.controller ?: return
+        if (!c.isPlaying) return
+        val vs = c.videoSize
+        val w = if (vs.width > 0) vs.width else 16
+        val h = if (vs.height > 0) vs.height else 9
+        val ratio = (w.toFloat() / h.toFloat()).coerceIn(0.42f, 2.38f)
+        val params = PictureInPictureParams.Builder()
+            .setAspectRatio(Rational((ratio * 1000f).toInt().coerceAtLeast(1), 1000))
+            .build()
+        runCatching { enterPictureInPictureMode(params) }
+    }
+
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        AppController.pipMode = isInPictureInPictureMode
     }
 }

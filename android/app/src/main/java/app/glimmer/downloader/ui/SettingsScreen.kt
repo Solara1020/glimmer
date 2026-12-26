@@ -1,6 +1,12 @@
 package app.glimmer.downloader.ui
 
+import android.graphics.BitmapFactory
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -22,12 +29,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Replay
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Update
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -37,32 +50,79 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import app.glimmer.downloader.AppController
 import app.glimmer.downloader.R
+import app.glimmer.downloader.Updater
 import app.glimmer.downloader.ui.theme.Glimmer
 import app.glimmer.downloader.ui.theme.GlimmerThemes
+import app.glimmer.downloader.ui.theme.PHOTO_PALETTE_ID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-/** 设置（MIT 自写）：外观（深浅 / 6 套配色 / 称呼）、关于（版本 / 引擎 / 开源许可）。 */
+/** 设置（MIT 自写）：外观（深浅 / 6 套配色 / 称呼）、关于（版本 / 引擎 / 帮助 / 许可 / 推荐 / 源码 / 引导）。 */
 @Composable
 fun SettingsScreen() {
     val P = Glimmer
     val ctx = LocalContext.current
     var editName by remember { mutableStateOf(false) }
     var showLicense by remember { mutableStateOf(false) }
+    var showHelp by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(false) }
+    var updateInfo by remember { mutableStateOf<Updater.Info?>(null) }
+    val scope = rememberCoroutineScope()
     val versionName = remember {
-        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "0.1.0"
+        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "0.2.0"
+    }
+    val versionCode = remember {
+        runCatching {
+            val pi = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+            if (Build.VERSION.SDK_INT >= 28) pi.longVersionCode.toInt() else @Suppress("DEPRECATION") pi.versionCode
+        }.getOrDefault(0)
+    }
+    // 照片主题：系统相册选图（Photo Picker，无需存储权限）→ 手动裁切
+    val photo = AppController.photoTheme
+    val config = LocalConfiguration.current
+    val portraitAspect = remember(config.screenWidthDp, config.screenHeightDp) {
+        val w = config.screenWidthDp.toFloat()
+        val h = config.screenHeightDp.toFloat()
+        if (w > 0f && h > 0f) minOf(w, h) / maxOf(w, h) else 0.5f
+    }
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) AppController.beginPhotoPick(uri, portraitAspect)
+    }
+    val launchPick: () -> Unit = {
+        if (!AppController.photoBusy) {
+            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+    }
+    val photoThumb by produceState<ImageBitmap?>(initialValue = null, photo?.bgPath) {
+        value = if (photo == null) null else withContext(Dispatchers.IO) {
+            runCatching {
+                val opts = BitmapFactory.Options().apply { inSampleSize = 4 }
+                BitmapFactory.decodeFile(photo.bgPath, opts)?.asImageBitmap()
+            }.getOrNull()
+        }
     }
 
     Column(
@@ -128,6 +188,54 @@ fun SettingsScreen() {
                             Text(stringResource(spec.nameRes), fontSize = 11.sp, color = if (on) P.text else P.text3, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
                         }
                     }
+                    // 照片主题：选照片 → 手动裁切 → 整页照片背景 + 从照片自适应取色
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        val on = AppController.palette == PHOTO_PALETTE_ID
+                        Box(
+                            Modifier.size(44.dp).clip(CircleShape)
+                                .background(if (photo != null) Color.Transparent else P.subtle)
+                                .border(if (on) 2.dp else 1.dp, if (on) P.accent else P.border, CircleShape)
+                                .clickable {
+                                    if (photo != null) AppController.updatePalette(PHOTO_PALETTE_ID) else launchPick()
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (photo != null) {
+                                val th = photoThumb
+                                if (th != null) {
+                                    Image(th, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().clip(CircleShape))
+                                } else {
+                                    Box(Modifier.fillMaxSize().background(P.tintAccent))
+                                }
+                                if (on) {
+                                    Box(
+                                        Modifier.align(Alignment.BottomEnd).size(16.dp).clip(CircleShape).background(P.accent)
+                                            .border(1.5.dp, P.surface, CircleShape),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(Icons.Rounded.Check, null, tint = P.onAccent, modifier = Modifier.size(10.dp))
+                                    }
+                                }
+                            } else {
+                                Icon(Icons.Rounded.Add, null, tint = P.text2, modifier = Modifier.size(22.dp))
+                            }
+                        }
+                        Spacer(Modifier.height(5.dp))
+                        Text(
+                            stringResource(if (photo != null) R.string.photo_theme_title else R.string.photo_theme_add),
+                            fontSize = 11.sp, color = if (on) P.text else P.text3,
+                            fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+                        )
+                    }
+                }
+                if (photo != null) {
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PhotoActionChip(stringResource(R.string.photo_theme_replace), launchPick)
+                        PhotoActionChip(stringResource(R.string.photo_theme_remove)) { AppController.removePhotoTheme() }
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(stringResource(R.string.photo_theme_hint), fontSize = 11.sp, lineHeight = 16.sp, color = P.text3)
                 }
                 Spacer(Modifier.height(14.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
@@ -152,9 +260,35 @@ fun SettingsScreen() {
                 )
                 Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
                 SettingsRowInner(
+                    icon = Icons.Rounded.Update,
+                    title = stringResource(R.string.settings_check_update),
+                    subtitle = if (checking) stringResource(R.string.update_checking) else stringResource(R.string.settings_check_update_sum),
+                    onClick = {
+                        if (checking) return@SettingsRowInner
+                        checking = true
+                        scope.launch {
+                            val info = runCatching { Updater.fetchLatest() }.getOrNull()
+                            checking = false
+                            when {
+                                info == null -> AppController.notify(ctx.getString(R.string.update_failed))
+                                Updater.isNewer(info.versionCode, versionCode) -> updateInfo = info
+                                else -> AppController.notify(ctx.getString(R.string.update_latest))
+                            }
+                        }
+                    },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
                     icon = Icons.Rounded.Refresh,
                     title = stringResource(R.string.settings_engine),
                     subtitle = if (AppController.ytdlpVersion.isBlank()) stringResource(R.string.engine_loading) else "yt-dlp ${AppController.ytdlpVersion}",
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.HelpOutline,
+                    title = stringResource(R.string.settings_help),
+                    subtitle = stringResource(R.string.settings_help_sum),
+                    onClick = { showHelp = true },
                 )
                 Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
                 SettingsRowInner(
@@ -162,6 +296,27 @@ fun SettingsScreen() {
                     title = stringResource(R.string.settings_license),
                     subtitle = stringResource(R.string.settings_license_sum),
                     onClick = { showLicense = true },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.Share,
+                    title = stringResource(R.string.settings_share_app),
+                    subtitle = stringResource(R.string.settings_share_app_sum),
+                    onClick = { AppController.shareApp(ctx) },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.Code,
+                    title = stringResource(R.string.settings_source),
+                    subtitle = "github.com/Solara1020/glimmer",
+                    onClick = { AppController.openRepo(ctx) },
+                )
+                Box(Modifier.fillMaxWidth().height(1.dp).background(P.border))
+                SettingsRowInner(
+                    icon = Icons.Rounded.Replay,
+                    title = stringResource(R.string.settings_replay),
+                    subtitle = stringResource(R.string.settings_replay_sum),
+                    onClick = { AppController.replayOnboarding() },
                 )
             }
         }
@@ -200,6 +355,80 @@ fun SettingsScreen() {
             confirmButton = { TextButton(onClick = { showLicense = false }) { Text(stringResource(R.string.common_ok), color = P.accent) } },
         )
     }
+    if (showHelp) HelpDialog { showHelp = false }
+    val ui = updateInfo
+    if (ui != null) {
+        AlertDialog(
+            onDismissRequest = { updateInfo = null },
+            containerColor = P.surface, shape = RoundedCornerShape(22.dp),
+            title = { Text(stringResource(R.string.update_found_title, ui.versionName), color = P.text, fontSize = 18.sp) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    if (ui.notes.isNotEmpty()) {
+                        Text(stringResource(R.string.update_notes_title), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = P.text2)
+                        Spacer(Modifier.height(6.dp))
+                        ui.notes.forEach { n ->
+                            Text("· $n", fontSize = 13.sp, lineHeight = 20.sp, color = P.text2, modifier = Modifier.padding(bottom = 3.dp))
+                        }
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    if (ui.size > 0) {
+                        Text(stringResource(R.string.update_size, fmtSize(ui.size)), fontSize = 12.sp, color = P.text3)
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    Text(
+                        stringResource(R.string.update_release_page), fontSize = 13.sp, color = P.accent, fontWeight = FontWeight.Medium,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp))
+                            .clickable { AppController.openUrl(ctx, Updater.RELEASE_PAGE) }
+                            .padding(vertical = 4.dp),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { updateInfo = null; AppController.openUrl(ctx, Updater.apkUrl(ui)) }) {
+                    Text(stringResource(R.string.update_now), color = P.accent, fontWeight = FontWeight.SemiBold)
+                }
+            },
+            dismissButton = { TextButton(onClick = { updateInfo = null }) { Text(stringResource(R.string.update_later), color = P.text2) } },
+        )
+    }
+}
+
+/** 使用帮助：小白问答（每条第一行是标题，后面是说明）。 */
+@Composable
+private fun HelpDialog(onClose: () -> Unit) {
+    val P = Glimmer
+    val ctx = LocalContext.current
+    val items = remember { runCatching { ctx.resources.getStringArray(R.array.help_items).toList() }.getOrDefault(emptyList()) }
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxWidth(0.92f).heightIn(max = 640.dp), shape = RoundedCornerShape(26.dp), color = P.surface) {
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    BrandMark(24.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.help_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = P.text, modifier = Modifier.weight(1f))
+                    TextButton(onClick = onClose) { Text(stringResource(R.string.common_ok), color = P.accent) }
+                }
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 6.dp)) {
+                    items.forEach { raw ->
+                        val parts = raw.split("\n", limit = 2)
+                        Text(parts.getOrNull(0).orEmpty(), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = P.text, modifier = Modifier.padding(top = 12.dp))
+                        Text(parts.getOrNull(1).orEmpty(), fontSize = 13.sp, lineHeight = 20.sp, color = P.text2, modifier = Modifier.padding(top = 4.dp))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PhotoActionChip(text: String, onClick: () -> Unit) {
+    val P = Glimmer
+    Text(
+        text, fontSize = 12.sp, color = P.accent, fontWeight = FontWeight.Medium,
+        modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(P.tintAccent)
+            .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
+    )
 }
 
 @Composable

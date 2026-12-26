@@ -16,22 +16,63 @@
         <item>A new day — tuck a favourite video into your pocket first.</item>
         <item>Take it easy; today has something worth keeping.</item>
         <item>Save what you love, and have a smooth day.</item>
+        <item>Early birds catch the good stuff — save it while it’s fresh.</item>
+        <item>Sunshine is on its way. Save the videos you love too.</item>
+        <item>Eat well today, and keep the things you enjoy.</item>
+        <item>A glass of warm water, a link — a new day begins.</item>
+        <item>Morning is great for a small goal: save everything you want to watch.</item>
+    </string-array>
+    <string-array name="greeting_lines_any">
+        <item>Take it easy — the things you love deserve a good home.</item>
+        <item>One tap to save; it’s there whenever you want it.</item>
+        <item>Good things happen to people who live with care.</item>
+        <item>Collect what you love, and every day has something to look forward to.</item>
+        <item>Someone is quietly working hard today — you, for one.</item>
+        <item>No rush. One link at a time; I’ll keep them safe.</item>
     </string-array>
     <string-array name="greeting_lines_afternoon">
         <item>Sleepy afternoon? Save a video for tonight.</item>
         <item>Lovely light — save what catches your eye.</item>
-        <item>A glass of water, a link, and I\u2019ll handle the rest.</item>
+        <item>A glass of water, a link, and I’ll handle the rest.</item>
+        <item>Tea time — and a good moment to save a favourite.</item>
+        <item>Don’t get lost in busyness; keep what you enjoy.</item>
+        <item>An afternoon breeze goes well with a saved video.</item>
+        <item>Hang in there — something good is waiting after school.</item>
+        <item>Half the day is gone, and your favourites are still here for you.</item>
     </string-array>
     <string-array name="greeting_lines_evening">
-        <item>Day\u2019s done — keep a favourite video for bedtime.</item>
+        <item>Day’s done — keep a favourite video for bedtime.</item>
         <item>Good evening. What would you like to keep today?</item>
-        <item>It\u2019s getting dark; don\u2019t forget to save your favourites.</item>
+        <item>It’s getting dark; don’t forget to save your favourites.</item>
+        <item>You worked hard today. Rest a little; I’ll save the video.</item>
+        <item>Had dinner yet? Enjoy something you like afterwards.</item>
+        <item>The evening breeze is lovely — tuck a favourite away too.</item>
+        <item>Let something you love soothe today’s tiredness.</item>
+        <item>The streetlights are on. What will you watch on the way home?</item>
     </string-array>
     <string-array name="greeting_lines_night">
-        <item>Late night — rest soon; I\u2019ll keep your videos safe.</item>
+        <item>Late night — rest soon; I’ll keep your videos safe.</item>
         <item>Still awake? Save this one and get some sleep.</item>
         <item>Before you say goodnight, tuck a favourite away.</item>
+        <item>Staying up is hard on you — save this one and go to bed.</item>
+        <item>The world is quiet now; only your favourite videos are with you.</item>
+        <item>If you’re up early tomorrow, watch one more and then sleep.</item>
+        <item>Night thoughts can run wild — watch something you love and relax.</item>
+        <item>Even the stars are asleep. You should rest too.</item>
     </string-array>
+
+    <string name="tip_prefix">Tip</string>
+    <string-array name="tip_lines">
+        <item>Copy a link and come back: a hint appears — one tap downloads it</item>
+        <item>Settings has 6 colour themes and a place for your name</item>
+        <item>Tap the star in Files to favourite; switch to Favourites to see only those</item>
+        <item>Choose Audio only to save just the sound</item>
+        <item>Share a link to Glimmer and it starts downloading right away</item>
+        <item>The Files menu can export audio, export keyframes, share or delete</item>
+        <item>Downloads land in the Glimmer folder in your gallery</item>
+    
+        <item>Tap a video or audio card in Files to play it in Glimmer’s built-in player</item>
+        <item>Pick a photo in Settings and crop it into a theme of your own</item></string-array>
 
     <string name="theme_soda">Soda Pink</string>
     <string name="theme_mint">Mint</string>
@@ -77,12 +118,39 @@
     <string name="files_action_open">Open</string>
     <string name="files_action_share">Share</string>
     <string name="files_action_delete">Delete</string>
+    <string name="files_action_export_audio">Export audio</string>
+    <string name="files_action_export_frames">Export keyframes (9)</string>
+    <string name="files_action_reparse">Re-parse link</string>
+    <string name="files_search_hint">Search title or platform</string>
+    <string name="files_filter_all">All</string>
+    <string name="files_filter_video">Videos</string>
+    <string name="files_filter_audio">Audio</string>
+    <string name="files_count">%1$d items</string>
+    <string name="files_empty_filter">Nothing matches</string>
+    <string name="files_empty_filter_sub">Try another keyword, or switch back to All</string>
+    <string name="files_action_rename">Rename</string>
+    <string name="files_rename_title">Rename this file</string>
+    <string name="files_rename_hint">Enter a new file name</string>
     <string name="files_delete_title">Delete this file?</string>
     <string name="files_delete_text">The file on your phone and this record will both be deleted. This can’t be undone.</string>
     <string name="time_just_now">just now</string>
     <string name="time_minutes_ago">%1$d min ago</string>
     <string name="time_hours_ago">%1$d h ago</string>
     <string name="time_yesterday">yesterday</string>
+
+    <string name="banner_saved">Saved to %1$s (Glimmer)</string>
+    <string name="banner_exporting_audio">Exporting audio…</string>
+    <string name="banner_exported_audio">Audio exported to Music/Glimmer</string>
+    <string name="banner_exporting_frames">Extracting 9 keyframes…</string>
+    <string name="banner_exported_frames">Saved %1$d keyframes to Gallery/Glimmer/Keyframes</string>
+    <string name="banner_export_failed">Export failed: not a video, unsupported audio format, or the file is damaged</string>
+    <string name="banner_busy">Another export is running. One moment.</string>
+    <string name="banner_no_url">This record has no source link saved. Paste the link again.</string>
+    <string name="banner_favorited">Added to favourites</string>
+    <string name="banner_unfavorited">Removed from favourites</string>
+    <string name="banner_renamed">Renamed</string>
+    <string name="banner_rename_failed">Rename failed: the system won’t allow changes to this file</string>
+    <string name="banner_no_browser">No browser found to open this link</string>
 
     <string name="settings_group_look">Appearance</string>
     <string name="settings_group_about">About</string>
@@ -94,9 +162,27 @@
     <string name="settings_nickname_hint">e.g. Alex (leave empty to hide)</string>
     <string name="settings_nickname_tip">Stored only on this device, used in Home greetings</string>
     <string name="settings_version">Version</string>
+    <string name="settings_check_update">Check for updates</string>
+    <string name="settings_check_update_sum">See if there’s a newer version on GitHub</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_latest">You’re on the latest version</string>
+    <string name="update_failed">Couldn’t check for updates. Check your network and try again.</string>
+    <string name="update_found_title">New version %1$s</string>
+    <string name="update_notes_title">What’s new</string>
+    <string name="update_size">APK size: %1$s</string>
+    <string name="update_now">Download now</string>
+    <string name="update_later">Later</string>
+    <string name="update_release_page">Download slow? Open the release page</string>
     <string name="settings_engine">Download engine</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_help_sum">How to download, where files go, why it fails</string>
     <string name="settings_license">Open-source licences</string>
     <string name="settings_license_sum">MIT · third-party components</string>
+    <string name="settings_share_app">Share Glimmer with a friend</string>
+    <string name="settings_share_app_sum">Send a short note and the repo link</string>
+    <string name="settings_source">View source code</string>
+    <string name="settings_replay">Watch the welcome tour again</string>
+    <string name="settings_replay_sum">The 3 little intro pages from first launch</string>
     <string name="settings_footer">Glimmer %1$s · free, no ads, no data collection. Open source under MIT.</string>
     <string name="mode_system">System</string>
     <string name="mode_light">Light</string>
@@ -104,11 +190,54 @@
     <string name="common_cancel">Cancel</string>
     <string name="common_save">Save</string>
     <string name="common_ok">Got it</string>
-    <string name="license_body">Glimmer %1$s\n\nThis app is open source under the MIT License.\n\nThird-party components:\n· yt-dlp (Unlicense)\n· yt-dlp-ejs (Unlicense / ISC / MIT)\n· Chaquopy (MIT)\n· AndroidX / Jetpack Compose / Material3 (Apache-2.0)\n· FFmpeg 9.0.3: LGPL-2.1+, shipped as a separate executable that only remuxes / merges, never re-encodes (Copyright (c) 2000-2026 the FFmpeg developers; source: ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz)\n· LXGW WenKai Lite, Hanken Grotesk fonts: SIL OFL 1.1\n\nPlatform names and icons are trademarks of their owners, used only to identify platforms; this app is not affiliated with them.\nFor personal study, research and backup of content you have the right to use only. DRM content is not supported.</string>
+    <string name="share_app_text">Glimmer: keep the videos you love. Free, no ads, no data collection, 64-bit Android 8.0+. Source and new versions: %1$s</string>
+
+    <string name="ob_brand">Glimmer</string>
+    <string name="ob_skip">Skip</string>
+    <string name="ob_next">Next</string>
+    <string name="ob_start">Get started</string>
+    <string name="ob1_title">Welcome to Glimmer</string>
+    <string name="ob1_body">Keep the videos you love.\nFree, no ads, no data collection.</string>
+    <string name="ob2_title">Paste or share — it downloads</string>
+    <string name="ob2_body">Copy a video link and tap Paste on Home; or use Share → Glimmer in other apps to start right away.\nIt detects the link and picks the best quality for you.</string>
+    <string name="ob3_title">Make it yours</string>
+    <string name="ob3_body">Settings has 6 colour themes, light/dark, and a name for greetings.\nEvery time you come back to Home, a different warm line is waiting.</string>
+
+    <string name="help_title">Help</string>
+    <string-array name="help_items">
+        <item>How do I download a video\nCopy the video link, come back to Home and tap Paste (or Share → Glimmer). It detects the link, picks the best quality and starts downloading. Watch progress on the task card and in the notification.</item>
+        <item>Where do my files go\nVideos go to the Glimmer folder in your gallery (Movies/Glimmer), audio to Music/Glimmer. The Files tab lists every download.</item>
+        <item>Audio only\nSwitch on Audio only next to the input box to save sound only. For videos already downloaded, use Export audio in the Files menu.</item>
+        <item>I want a few still frames\nOpen the Files menu and choose Export keyframes (9). They are saved to Gallery/Glimmer/Keyframes.</item>
+        <item>Why did parsing fail\nCheck that the link is complete; content that needs login, is region-locked or members-only can’t be downloaded yet; if the network is unstable, try another network.</item>
+        <item>Themes and your name\nSettings → Appearance: System / Light / Dark, 6 colour themes, and a name so Home greetings use it.</item>
+        <item>Favourites and deleting\nTap the star in Files to favourite; switch to Favourites to see only those. The menu can open, share, export or delete (deleting can’t be undone).</item>
+        <item>Privacy and open source\nNo data collection, no ads, no account; links and files stay on your device. Open source under MIT on GitHub: Solara1020/glimmer.</item>
+    
+        <item>Built-in player\nTap a video or audio card in Files, or tap Open, to play it in Glimmer’s built-in player: speed control, mute and landscape fullscreen. While a video plays, going home drops it into a picture-in-picture window; audio keeps playing in the background with notification and lock-screen controls. To use another player, choose Open with another app in the menu.</item>
+        <item>Turn a photo into a theme\nSettings → Appearance → Colour theme: tap Photo theme, pick a photo, then drag and zoom to crop it (the frame matches your screen). The finished photo fills the app with a soft blur, cards turn translucent and colours are adapted from the photo. Bright photos use the light style, dark photos the dark style, and you can still switch Light / Dark above; change or remove it any time.</item></string-array>
+
+    <string name="license_body">Glimmer %1$s\n\nThis app is open source under the MIT License.\n\nThird-party components:\n· yt-dlp (Unlicense)\n· yt-dlp-ejs (Unlicense / ISC / MIT)\n· Chaquopy (MIT)\n· AndroidX / Jetpack Compose / Material3 (Apache-2.0)\n· Media3 / ExoPlayer, AndroidX Palette (Apache-2.0)\n· FFmpeg 9.0.3: LGPL-2.1+, shipped as a separate executable that only remuxes / merges, never re-encodes (Copyright (c) 2000-2026 the FFmpeg developers; source: ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz)\n\nPlatform names and icons are trademarks of their owners, used only to identify platforms; this app is not affiliated with them.\nFor personal study, research and backup of content you have the right to use only. DRM content is not supported.</string>
 
     <string name="notif_channel">Downloads</string>
     <string name="notif_preparing">Getting ready…</string>
     <string name="notif_parsing">Reading the link…</string>
     <string name="engine_loading">Preparing the engine…</string>
     <string name="engine_ready">Engine yt-dlp %1$s · MIT open source</string>
+
+    <!-- 内置播放器 / 照片主题 -->
+    <string name="files_action_open_with">Open with another app</string>
+    <string name="player_failed">Playback failed: the file may be damaged or in an unsupported format</string>
+    <string name="photo_theme_title">Photo</string>
+    <string name="photo_theme_add">Photo theme</string>
+    <string name="photo_theme_replace">Change photo</string>
+    <string name="photo_theme_remove">Remove photo theme</string>
+    <string name="photo_theme_hint">The photo fills the app with a soft blur, cards turn translucent and colours are drawn from it. With System, light or dark style is chosen from how bright the photo is.</string>
+    <string name="photo_crop_title">Crop photo</string>
+    <string name="photo_crop_hint">Drag and pinch to zoom; keep the part you like inside the frame (sized to your screen)</string>
+    <string name="photo_crop_reset">Reset</string>
+    <string name="photo_crop_done">Done</string>
+    <string name="photo_theme_applied">Photo theme applied</string>
+    <string name="photo_theme_failed">Couldn’t build the theme. Try another photo.</string>
+    <string name="photo_load_failed">Couldn’t read that photo. Try another one.</string>
 </resources>

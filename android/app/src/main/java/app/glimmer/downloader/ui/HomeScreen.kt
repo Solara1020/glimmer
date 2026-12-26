@@ -3,6 +3,9 @@ package app.glimmer.downloader.ui
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -48,6 +51,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -61,8 +65,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -101,7 +108,18 @@ fun HomeScreen() {
     val nickname = AppController.nickname
     val hello = if (nickname.isNotBlank()) stringResource(Greetings.helloNamedRes(slot), nickname)
                 else stringResource(Greetings.helloRes(slot))
-    val line = remember(slot, salt, tick) { Greetings.pick(ctx, slot, salt) }
+    // 每次进首页 / 点泡泡都换一句（保证和上一句不同）+ 换一条小贴士
+    val line = remember(tick, salt) { Greetings.nextLine(ctx, slot) }
+    val tip = remember(tick, salt) { Greetings.nextTip(ctx) }
+    val haptic = LocalHapticFeedback.current
+    val bounce = remember { Animatable(1f) }
+    LaunchedEffect(salt) {
+        if (salt > 0) {
+            runCatching { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
+            bounce.snapTo(0.86f)
+            bounce.animateTo(1f, spring(dampingRatio = 0.34f, stiffness = Spring.StiffnessMediumLow))
+        }
+    }
 
     fun submitText(raw: String) {
         if (AppController.links(raw).isEmpty()) {
@@ -139,9 +157,10 @@ fun HomeScreen() {
                 ) {
                     BrandMark(
                         78.dp, bob = true,
-                        modifier = Modifier.clickable(
-                            interactionSource = remember { MutableInteractionSource() }, indication = null,
-                        ) { salt++ },
+                        modifier = Modifier.graphicsLayer { scaleX = bounce.value; scaleY = bounce.value }
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() }, indication = null,
+                            ) { salt++ },
                     )
                     Spacer(Modifier.height(16.dp))
                     Text(hello, fontSize = 13.sp, color = P.accent, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp)
@@ -157,6 +176,20 @@ fun HomeScreen() {
                     }
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.home_hero_sub), fontSize = 13.sp, color = P.text3, textAlign = TextAlign.Center, lineHeight = 19.sp)
+                    if (tip.isNotBlank()) {
+                        Spacer(Modifier.height(16.dp))
+                        AnimatedContent(
+                            targetState = tip,
+                            transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(160)) },
+                            label = "tip",
+                        ) { t ->
+                            Text(
+                                stringResource(R.string.tip_prefix) + " · " + t,
+                                fontSize = 12.sp, lineHeight = 17.sp, color = P.accent, textAlign = TextAlign.Center,
+                                modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(P.tintAccent).padding(horizontal = 12.dp, vertical = 6.dp),
+                            )
+                        }
+                    }
                     Spacer(Modifier.height(44.dp))
                 }
             } else {
@@ -283,7 +316,7 @@ private fun TaskCard(t: DlTask) {
                     TaskState.QUEUED -> RoundIconBtn(Icons.Rounded.Close, { AppController.cancel(t) }, size = 36.dp, iconSize = 18.dp, tint = P.text3, desc = stringResource(R.string.task_cancel))
                     TaskState.DOWNLOADING -> RoundIconBtn(Icons.Rounded.Close, { AppController.cancel(t) }, size = 36.dp, iconSize = 18.dp, tint = P.text3, desc = stringResource(R.string.task_cancel))
                     TaskState.DONE -> Row {
-                        RoundIconBtn(Icons.Rounded.PlayArrow, { AppController.openUri(ctx, t.uri) }, size = 36.dp, iconSize = 20.dp, tint = P.accent, desc = stringResource(R.string.task_open))
+                        RoundIconBtn(Icons.Rounded.PlayArrow, { AppController.openTask(t) }, size = 36.dp, iconSize = 20.dp, tint = P.accent, desc = stringResource(R.string.task_open))
                         RoundIconBtn(Icons.Rounded.Share, { AppController.shareUri(ctx, t.uri) }, size = 36.dp, iconSize = 18.dp, tint = P.text2, desc = stringResource(R.string.task_share))
                     }
                     TaskState.ERROR, TaskState.CANCELLED -> Row(verticalAlignment = Alignment.CenterVertically) {

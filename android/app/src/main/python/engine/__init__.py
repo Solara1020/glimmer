@@ -12,6 +12,7 @@
 from .ytdlp_engine import (  # noqa: F401
     cancel,
     cleanup,
+    export_audio,
     parse_json,
     start_download,
     task_status,

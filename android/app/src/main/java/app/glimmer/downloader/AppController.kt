@@ -4,14 +4,18 @@ import android.app.Application
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.RectF
 import android.net.Uri
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.glimmer.downloader.ui.theme.GlimmerThemes
+import app.glimmer.downloader.ui.theme.PHOTO_PALETTE_ID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -64,6 +68,30 @@ object AppController {
     var ytdlpVersion by mutableStateOf("")
     var homeVisible = false
 
+    // 欢迎引导 / 顶部小提示 / 回首页请求 / 导出互斥
+    var showOnboarding by mutableStateOf(false)
+        private set
+    var banner by mutableStateOf("")
+        private set
+    private var bannerJob: Job? = null
+    var homeTick by mutableIntStateOf(0)
+        private set
+    var exportBusy by mutableStateOf("")
+        private set
+
+    // 内置播放器 / 画中画
+    var nowPlaying by mutableStateOf<PlayItem?>(null)
+        private set
+    var pipMode by mutableStateOf(false)
+
+    // 照片主题：已应用的 + 等待裁切的 + 读图/处理中
+    var photoTheme by mutableStateOf<PhotoTheme?>(null)
+        private set
+    var pendingCrop by mutableStateOf<PhotoCropRequest?>(null)
+        private set
+    var photoBusy by mutableStateOf(false)
+        private set
+
     // 设置
     var themeMode by mutableStateOf("system")      // system / light / dark
         private set
@@ -80,15 +108,21 @@ object AppController {
     private var clipboardHidden = ""
     private var lastClipRead = 0L
 
+    const val REPO_URL = "https://github.com/Solara1020/glimmer"
+
     fun init(application: Application) {
         if (initialized) return
         initialized = true
         app = application
         db = LibraryDb(application)
         val p = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
+        photoTheme = runCatching { PhotoThemeStore.load(app) }.getOrNull()
         themeMode = p.getString("theme_mode", "system")?.takeIf { it == "system" || it == "light" || it == "dark" } ?: "system"
-        palette = p.getString("palette", "soda")?.takeIf { GlimmerThemes.exists(it) } ?: "soda"
+        palette = p.getString("palette", "soda")?.takeIf {
+            (it == PHOTO_PALETTE_ID && photoTheme != null) || GlimmerThemes.exists(it)
+        } ?: "soda"
         nickname = p.getString("nickname", "") ?: ""
+        showOnboarding = !p.getBoolean("onboarded", false)
         scope.launch {
             val v = withContext(Dispatchers.IO) { Engine.ytdlpVersion(app) }
             ytdlpVersion = v
@@ -104,6 +138,11 @@ object AppController {
     }
 
     fun updatePalette(id: String) {
+        if (id == PHOTO_PALETTE_ID) {
+            if (photoTheme == null) return
+        } else if (!GlimmerThemes.exists(id)) {
+            return
+        }
         palette = id
         app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putString("palette", id).apply()
     }
@@ -114,6 +153,186 @@ object AppController {
     }
 
     fun refreshClock() { clockTick++ }
+
+    // ---------------------------------------------------------------- 引导 / 小提示 / 分享 / 导出
+
+    fun finishOnboarding() {
+        showOnboarding = false
+        app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putBoolean("onboarded", true).apply()
+    }
+
+    fun replayOnboarding() { showOnboarding = true }
+
+    /** 顶部小提示：3 秒后自动消失 */
+    fun notify(msg: String) {
+        banner = msg
+        bannerJob?.cancel()
+        bannerJob = scope.launch {
+            delay(3200)
+            if (banner == msg) banner = ""
+        }
+    }
+
+    fun requestHome() { homeTick++ }
+
+    fun shareApp(ctx: Context) {
+        val text = ctx.getString(R.string.share_app_text, REPO_URL)
+        runCatching {
+            ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
+        }
+    }
+
+    fun openRepo(ctx: Context) = openUrl(ctx, REPO_URL)
+
+    /** 用浏览器打开链接；没有浏览器时给个提示 */
+    fun openUrl(ctx: Context, url: String) {
+        runCatching {
+            ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }.onFailure { notify(app.getString(R.string.banner_no_browser)) }
+    }
+
+    /** 导出音频（FFmpeg 原样取音轨 → Music/Glimmer） */
+    fun exportAudio(item: HistoryItem) {
+        if (exportBusy.isNotEmpty()) { notify(app.getString(R.string.banner_busy)); return }
+        exportBusy = "audio"
+        notify(app.getString(R.string.banner_exporting_audio))
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) { runCatching { AudioExport.export(app, item) }.getOrDefault(false) }
+            exportBusy = ""
+            if (ok) notify(app.getString(R.string.banner_exported_audio))
+            else notify(app.getString(R.string.banner_export_failed))
+        }
+    }
+
+    /** 导出关键帧 9 张（相册 Glimmer/Keyframes） */
+    fun exportKeyframes(item: HistoryItem) {
+        if (exportBusy.isNotEmpty()) { notify(app.getString(R.string.banner_busy)); return }
+        exportBusy = "frames"
+        notify(app.getString(R.string.banner_exporting_frames))
+        scope.launch {
+            val n = withContext(Dispatchers.IO) { runCatching { Keyframes.export(app, item) }.getOrDefault(0) }
+            exportBusy = ""
+            if (n > 0) notify(app.getString(R.string.banner_exported_frames, n))
+            else notify(app.getString(R.string.banner_export_failed))
+        }
+    }
+
+    fun reparse(item: HistoryItem) {
+        if (item.url.isBlank()) { notify(app.getString(R.string.banner_no_url)); return }
+        submit(item.url)
+        requestHome()
+    }
+
+    // ---------------------------------------------------------------- 照片主题
+
+    /** 相册选好照片后调用：读图（IO）→ 进入手动裁切步骤（aspect = 裁切框宽高比） */
+    fun beginPhotoPick(uri: Uri, aspect: Float) {
+        if (pendingCrop != null || photoBusy) return
+        photoBusy = true
+        scope.launch {
+            val bmp = withContext(Dispatchers.IO) { runCatching { PhotoThemeStore.loadBitmap(app, uri) }.getOrNull() }
+            photoBusy = false
+            if (bmp == null) {
+                notify(app.getString(R.string.photo_load_failed))
+                return@launch
+            }
+            pendingCrop = PhotoCropRequest(UUID.randomUUID().toString().take(8), bmp, aspect)
+        }
+    }
+
+    fun cancelPhotoCrop() { pendingCrop = null }
+
+    /** 裁切完成：裁剪 → 取色 → 生成模糊背景 → 应用为当前主题 */
+    fun confirmPhotoCrop(rect: RectF) {
+        val req = pendingCrop ?: return
+        pendingCrop = null
+        photoBusy = true
+        scope.launch {
+            val th = withContext(Dispatchers.IO) {
+                runCatching { PhotoThemeStore.createTheme(app, req.bitmap, rect) }.getOrNull()
+            }
+            photoBusy = false
+            if (th == null) {
+                notify(app.getString(R.string.photo_theme_failed))
+                return@launch
+            }
+            photoTheme = th
+            updatePalette(PHOTO_PALETTE_ID)
+            notify(app.getString(R.string.photo_theme_applied))
+        }
+    }
+
+    /** 移除照片主题：回到默认汽水粉配色，并删掉保存的背景图 */
+    fun removePhotoTheme() {
+        if (palette == PHOTO_PALETTE_ID) updatePalette("soda")
+        photoTheme = null
+        pendingCrop = null
+        scope.launch(Dispatchers.IO) { runCatching { PhotoThemeStore.clear(app) } }
+    }
+
+    // ---------------------------------------------------------------- 内置播放器
+
+    fun playItem(item: PlayItem) {
+        pipMode = false
+        nowPlaying = item
+    }
+
+    /** 文件页点卡片 / 打开：音视频进内置播放器，其它类型仍交给系统 */
+    fun openHistory(item: HistoryItem) {
+        val kind = item.kind.ifBlank {
+            runCatching { app.contentResolver.getType(Uri.parse(item.uri)).orEmpty() }.getOrDefault("")
+        }
+        val audio = kind == "audio" || kind.startsWith("audio/")
+        val video = kind == "video" || kind.startsWith("video/")
+        if ((audio || video) && item.uri.isNotBlank()) {
+            playItem(PlayItem(item.uri, item.title, item.platform, audio))
+        } else {
+            openUri(app, item.uri)
+        }
+    }
+
+    /** 首页任务卡「打开」：音视频进内置播放器，其它类型交给系统 */
+    fun openTask(t: DlTask) {
+        if (t.uri.isBlank()) return
+        val audio = t.audioOnly || t.savedKind == "audio"
+        if (audio || t.savedKind == "video") {
+            playItem(PlayItem(t.uri, t.title, t.platform, audio))
+        } else {
+            openUri(app, t.uri)
+        }
+    }
+
+    fun closePlayer() {
+        pipMode = false
+        nowPlaying = null
+        PlayerHub.stopAndClear()
+    }
+
+    /** 重命名：改媒体库 DISPLAY_NAME（保留扩展名）+ 更新本地记录的标题与 uri */
+    fun renameHistory(item: HistoryItem, newTitle: String) {
+        val clean = MediaStoreSaver.safeName(newTitle)
+        if (clean.isBlank() || clean == item.title) return
+        scope.launch {
+            val newUri = withContext(Dispatchers.IO) {
+                runCatching { MediaStoreSaver.rename(app, Uri.parse(item.uri), clean) }.getOrNull()
+            }
+            if (newUri == null) {
+                notify(app.getString(R.string.banner_rename_failed))
+                return@launch
+            }
+            val idx = history.indexOfFirst { it.id == item.id }
+            if (idx >= 0) history[idx] = history[idx].copy(title = clean, uri = newUri)
+            withContext(Dispatchers.IO) { runCatching { db.updateTitleAndUri(item.id, clean, newUri) } }
+            notify(app.getString(R.string.banner_renamed))
+        }
+    }
+
+    private fun kindLabel(kind: String): String = app.getString(when (kind) {
+        "audio" -> R.string.kind_music
+        "file" -> R.string.kind_download
+        "image" -> R.string.kind_album
+        else -> R.string.kind_album
+    })
 
     // ---------------------------------------------------------------- 链接与任务
 
@@ -214,9 +433,13 @@ object AppController {
                             task.progress = 1f
                             task.state = TaskState.DONE
                             val item = withContext(Dispatchers.IO) {
-                                runCatching { db.add(task.title.ifBlank { "视频" }, task.platform, task.quality, task.uri, task.size) }.getOrNull()
+                                runCatching {
+                                    db.add(task.title.ifBlank { "视频" }, task.platform, task.quality, task.uri, task.size,
+                                        o.optString("webpage_url").ifBlank { task.url }, task.savedKind)
+                                }.getOrNull()
                             }
                             if (item != null) history.add(0, item)
+                            notify(app.getString(R.string.banner_saved, kindLabel(saved.kind)))
                         }
                         cleanupTask(task)
                         break
@@ -268,7 +491,22 @@ object AppController {
     // ---------------------------------------------------------------- 文件库（历史）
 
     private suspend fun reloadHistoryNow() {
-        val list = withContext(Dispatchers.IO) { runCatching { db.all() }.getOrDefault(emptyList()) }
+        val list = withContext(Dispatchers.IO) {
+            val rows = runCatching { db.all() }.getOrDefault(emptyList())
+            // 旧记录没有 kind：按 MIME 补全并写回数据库（只做一次）
+            rows.map { item ->
+                if (item.kind.isNotBlank()) return@map item
+                val mime = runCatching { app.contentResolver.getType(Uri.parse(item.uri)).orEmpty() }.getOrDefault("")
+                val k = when {
+                    mime.startsWith("audio/") -> "audio"
+                    mime.startsWith("video/") -> "video"
+                    mime.startsWith("image/") -> "image"
+                    else -> "file"
+                }
+                runCatching { db.setKind(item.id, k) }
+                item.copy(kind = k)
+            }
+        }
         history.clear()
         history.addAll(list)
     }
@@ -284,6 +522,7 @@ object AppController {
         val new = item.copy(fav = !item.fav)
         history[idx] = new
         scope.launch(Dispatchers.IO) { runCatching { db.setFav(item.id, new.fav) } }
+        notify(app.getString(if (new.fav) R.string.banner_favorited else R.string.banner_unfavorited))
     }
 
     fun deleteHistory(item: HistoryItem) {

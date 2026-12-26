@@ -10,6 +10,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import app.glimmer.downloader.PhotoTheme
 import app.glimmer.downloader.R
 
 /**
@@ -114,23 +116,77 @@ object GlimmerThemes {
     fun byId(id: String): GlimmerThemeSpec = all.firstOrNull { it.id == id } ?: all.first()
 }
 
+/** 照片主题在「主题配色」里的固定 id（不在 6 套预设里，由用户照片生成） */
+const val PHOTO_PALETTE_ID = "photo"
+
+/** 照片主题的强调色可读性调整（纯逻辑）：深色底上提亮到够亮，浅色底上压暗到够深 */
+fun readablePhotoAccent(color: Color, dark: Boolean): Color {
+    val minL = if (dark) 0.46f else 0.0f
+    val maxL = if (dark) 1.0f else 0.32f
+    var out = color
+    repeat(18) {
+        val l = out.luminance()
+        if (l < minL) out = lerp(out, Color.White, 0.18f)
+        else if (l > maxL) out = lerp(out, Color.Black, 0.18f)
+        else return out
+    }
+    return out
+}
+
+/** 由照片提取的种子色构造「半透明卡片 + 照片背景」的自适应配色（浅色 / 深色各一套） */
+fun photoPalette(accentArgb: Int, brandArgb: Int, dark: Boolean): GlimmerPalette {
+    val accent = readablePhotoAccent(Color(accentArgb), dark)
+    val brand = readablePhotoAccent(Color(brandArgb), dark)
+    val onAccent = if (accent.luminance() > 0.45f) col(0xFF1B1419) else Color.White
+    return GlimmerPalette(
+        dark = dark,
+        bg = Color.Transparent,
+        surface = if (dark) col(0xFF141218).copy(alpha = 0.82f) else Color.White.copy(alpha = 0.86f),
+        subtle = if (dark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.06f),
+        border = if (dark) Color.White.copy(alpha = 0.22f) else Color.Black.copy(alpha = 0.14f),
+        selected = accent.copy(alpha = if (dark) 0.26f else 0.14f),
+        text = if (dark) col(0xFFF8F5FA) else col(0xFF1F1B24),
+        text2 = if (dark) col(0xFFDCD7E2) else col(0xFF433D4A),
+        text3 = if (dark) col(0xFFB6B0BC) else col(0xFF6E6877),
+        text4 = if (dark) col(0xFF938D9A) else col(0xFF9A94A3),
+        brand = brand,
+        accent = accent,
+        onAccent = onAccent,
+        tintAccent = brand.copy(alpha = if (dark) 0.26f else 0.15f),
+        primary = accent,
+        onPrimary = onAccent,
+        ok = if (dark) col(0xFF8FD9B6) else col(0xFF1F7A4D),
+        err = if (dark) col(0xFFFF8FA3) else col(0xFFC22D4C),
+    )
+}
+
 val LocalGlimmerPalette = staticCompositionLocalOf { GlimmerThemes.all.first().light }
 
 val Glimmer: GlimmerPalette
     @Composable get() = LocalGlimmerPalette.current
 
 @Composable
-fun isDarkTheme(mode: String): Boolean = when (mode) {
+fun isDarkTheme(mode: String, paletteId: String = "soda", photo: PhotoTheme? = null): Boolean = when (mode) {
     "dark" -> true
     "light" -> false
-    else -> isSystemInDarkTheme()
+    // 照片主题的「跟随系统」= 自适应：照片偏暗用深色样式，照片偏亮用浅色样式
+    else -> if (paletteId == PHOTO_PALETTE_ID && photo != null) photo.isDark else isSystemInDarkTheme()
 }
 
 @Composable
-fun GlimmerTheme(mode: String = "system", paletteId: String = "soda", content: @Composable () -> Unit) {
-    val dark = isDarkTheme(mode)
-    val spec = remember(paletteId) { GlimmerThemes.byId(paletteId) }
-    val p = if (dark) spec.dark else spec.light
+fun GlimmerTheme(
+    mode: String = "system",
+    paletteId: String = "soda",
+    photo: PhotoTheme? = null,
+    content: @Composable () -> Unit,
+) {
+    val dark = isDarkTheme(mode, paletteId, photo)
+    val p = if (paletteId == PHOTO_PALETTE_ID && photo != null) {
+        if (dark) photo.dark else photo.light
+    } else {
+        val spec = remember(paletteId) { GlimmerThemes.byId(paletteId) }
+        if (dark) spec.dark else spec.light
+    }
     val scheme = remember(p) {
         val base = if (p.dark) darkColorScheme() else lightColorScheme()
         base.copy(

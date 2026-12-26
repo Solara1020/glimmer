@@ -288,3 +288,23 @@ def cleanup(task_id):
     with _LOCK:
         _TASKS.pop(task_id, None)
     return True
+
+
+def export_audio(src, dst, ffmpeg_path):
+    """从视频/音频文件里原样取出音轨（不重新编码）：FFmpeg `-vn -c:a copy`。
+    AAC → .m4a（-f ipod），MP3 → .mp3（-f mp3）。成功返回 True。"""
+    import subprocess
+    try:
+        if not src or not dst or not ffmpeg_path or not os.path.isfile(src) or not os.path.exists(ffmpeg_path):
+            return False
+        cmd = [ffmpeg_path, '-y', '-hide_banner', '-loglevel', 'error', '-i', src, '-vn', '-c:a', 'copy']
+        low = dst.lower()
+        if low.endswith('.m4a'):
+            cmd += ['-movflags', '+faststart', '-f', 'ipod']
+        elif low.endswith('.mp3'):
+            cmd += ['-f', 'mp3']
+        cmd += [dst]
+        r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+        return r.returncode == 0 and os.path.isfile(dst) and os.path.getsize(dst) > 0
+    except Exception:  # noqa: BLE001
+        return False

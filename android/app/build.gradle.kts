@@ -25,8 +25,8 @@ android {
         applicationId = "app.glimmer.downloader"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         ndk {
             abiFilters += listOf("arm64-v8a")     // 只打 arm64，安装包小一半
         }
@@ -112,6 +112,12 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.core:core-splashscreen:1.2.0")
+    // 内置播放器（Apache-2.0）：ExoPlayer + MediaSession（后台/通知控制）+ PlayerView 画面
+    implementation("androidx.media3:media3-exoplayer:1.11.2")
+    implementation("androidx.media3:media3-session:1.11.2")
+    implementation("androidx.media3:media3-ui:1.11.2")
+    // 照片主题取色（Apache-2.0）
+    implementation("androidx.palette:palette-ktx:1.0.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     testImplementation("junit:junit:4.13.2")
 }

@@ -59,6 +59,12 @@ internal object Engine {
         runCatching { ensure(ctx); mod(ctx).callAttr("cleanup", taskId) }
     }
 
+    /** 导出音频：FFmpeg 原样取音轨（不重新编码）。src/dst 为本地文件路径 */
+    fun exportAudio(ctx: Context, src: String, dst: String, ffmpegPath: String): Boolean = runCatching {
+        ensure(ctx)
+        mod(ctx).callAttr("export_audio", src, dst, ffmpegPath).toBoolean()
+    }.getOrDefault(false)
+
     /** FFmpeg 可执行文件（LGPL-2.1+ 独立可执行，只做换封装/合并）；yt-dlp 的 ffmpeg_location 可以直接传文件路径 */
     fun ffmpegPath(ctx: Context): String = File(ctx.applicationInfo.nativeLibraryDir, "libffmpeg.so").absolutePath
 }

@@ -16,22 +16,63 @@
         <item>新的一天，先把喜歡的影片收進口袋。</item>
         <item>慢慢來，今天也會有好東西值得收藏。</item>
         <item>把喜歡的影片好好收起來，今天也順順利利。</item>
+        <item>早起的人運氣不會太差，喜歡的先存著。</item>
+        <item>陽光在路上了，喜歡的影片也一起收好吧。</item>
+        <item>今天也要好好吃飯，好好收藏喜歡的東西。</item>
+        <item>一杯熱水，一條連結，新的一天開始啦。</item>
+        <item>清晨適合立個小目標：把想看的都收進來。</item>
+    </string-array>
+    <string-array name="greeting_lines_any">
+        <item>慢慢來，喜歡的都值得被好好收著。</item>
+        <item>順手一存，想看的時候隨時都在。</item>
+        <item>好事會發生在認真生活的人身上。</item>
+        <item>把喜歡的東西攢起來，日子就有盼頭。</item>
+        <item>今天也有人在偷偷努力，比如你。</item>
+        <item>別急，一條一條來，我幫你收著。</item>
     </string-array>
     <string-array name="greeting_lines_afternoon">
         <item>午後犯困？先存個影片，晚上慢慢看。</item>
         <item>陽光正好，喜歡的就順手收起來吧。</item>
         <item>一杯水，一條連結，剩下的交給我。</item>
+        <item>下午茶時間到，順便把喜歡的存一下吧。</item>
+        <item>別光顧著忙，喜歡的東西也要記得留。</item>
+        <item>午後微風，適合把心事和影片都收好。</item>
+        <item>再撐一下，放完學就有的看了。</item>
+        <item>今天已經過了一半，喜歡的都還在等你。</item>
     </string-array>
     <string-array name="greeting_lines_evening">
         <item>忙完一天啦，把喜歡的影片留到睡前看。</item>
         <item>晚上好，今天想收點什麼？</item>
         <item>天黑了，喜歡的影片記得存好。</item>
+        <item>辛苦一天，先歇會兒，影片我幫你存。</item>
+        <item>晚飯吃了嗎？吃完再看喜歡的吧。</item>
+        <item>傍晚的風很舒服，喜歡的也順手收起來。</item>
+        <item>今天的疲憊，交給喜歡的東西治癒吧。</item>
+        <item>路燈亮了，回家的路上想想今晚看什麼。</item>
     </string-array>
     <string-array name="greeting_lines_night">
         <item>夜深了，早點休息；影片我幫你收著。</item>
         <item>還不睡呀？收完這一個就去休息吧。</item>
         <item>晚安之前，把喜歡的先存下來。</item>
+        <item>熬夜傷身，收完這條就去睡吧。</item>
+        <item>世界安靜下來了，只剩喜歡的影片陪你。</item>
+        <item>明天還要早起的話，看完這集就睡喔。</item>
+        <item>夜裡容易想太多，不如看個喜歡的放鬆下。</item>
+        <item>星星都睡了，你也早點休息。</item>
     </string-array>
+
+    <string name="tip_prefix">小撇步</string>
+    <string-array name="tip_lines">
+        <item>複製連結切回拾光，會有一條提示，點一下就能下載</item>
+        <item>設定裡可以換 6 套配色，還能填你的稱呼</item>
+        <item>在檔案頁點星標收藏，切到「收藏」只看喜歡的</item>
+        <item>想看就選「只要聲音」，只儲存音訊</item>
+        <item>把連結分享給拾光，開啟就直接開始下載</item>
+        <item>檔案頁選單裡可以匯出音訊、匯出關鍵影格、分享或刪除</item>
+        <item>下載好的影片在相簿的 Glimmer 資料夾裡</item>
+    
+        <item>檔案頁點影片或音訊卡片，會直接用拾光內建播放器開啟</item>
+        <item>設定裡選一張照片，裁成只屬於你的主題</item></string-array>
 
     <string name="theme_soda">汽水粉</string>
     <string name="theme_mint">薄荷青</string>
@@ -77,12 +118,39 @@
     <string name="files_action_open">開啟</string>
     <string name="files_action_share">分享</string>
     <string name="files_action_delete">刪除</string>
+    <string name="files_action_export_audio">匯出音訊</string>
+    <string name="files_action_export_frames">匯出關鍵影格（9 張）</string>
+    <string name="files_action_reparse">重新解析</string>
+    <string name="files_search_hint">搜尋標題或平台</string>
+    <string name="files_filter_all">全部</string>
+    <string name="files_filter_video">影片</string>
+    <string name="files_filter_audio">音訊</string>
+    <string name="files_count">共 %1$d 個</string>
+    <string name="files_empty_filter">沒有符合條件的檔案</string>
+    <string name="files_empty_filter_sub">換個關鍵字，或切回「全部」看看</string>
+    <string name="files_action_rename">重新命名</string>
+    <string name="files_rename_title">重新命名這個檔案</string>
+    <string name="files_rename_hint">輸入新的檔案名稱</string>
     <string name="files_delete_title">刪除這個檔案？</string>
     <string name="files_delete_text">手機裡的檔案和這筆記錄都會被刪除，刪了就找不回來。</string>
     <string name="time_just_now">剛剛</string>
     <string name="time_minutes_ago">%1$d 分鐘前</string>
     <string name="time_hours_ago">%1$d 小時前</string>
     <string name="time_yesterday">昨天</string>
+
+    <string name="banner_saved">已儲存到%1$s「Glimmer」</string>
+    <string name="banner_exporting_audio">正在匯出音訊…</string>
+    <string name="banner_exported_audio">已匯出音訊到音樂「Glimmer」</string>
+    <string name="banner_exporting_frames">正在擷取 9 張關鍵影格…</string>
+    <string name="banner_exported_frames">已儲存 %1$d 張關鍵影格到相簿「Glimmer/Keyframes」</string>
+    <string name="banner_export_failed">匯出失敗：可能不是影片、音訊格式不支援，或檔案已損壞</string>
+    <string name="banner_busy">正在匯出別的，請稍等</string>
+    <string name="banner_no_url">這筆記錄沒有儲存原連結，重新貼上一次吧</string>
+    <string name="banner_favorited">已收藏</string>
+    <string name="banner_unfavorited">已取消收藏</string>
+    <string name="banner_renamed">已重新命名</string>
+    <string name="banner_rename_failed">重新命名失敗：系統不允許修改這個檔案</string>
+    <string name="banner_no_browser">找不到瀏覽器，無法開啟連結</string>
 
     <string name="settings_group_look">外觀</string>
     <string name="settings_group_about">關於</string>
@@ -94,9 +162,27 @@
     <string name="settings_nickname_hint">例如：小明（留空則不顯示名字）</string>
     <string name="settings_nickname_tip">只存在本機，用來在首頁問候你</string>
     <string name="settings_version">版本</string>
+    <string name="settings_check_update">檢查更新</string>
+    <string name="settings_check_update_sum">看看 GitHub 上有沒有新版本</string>
+    <string name="update_checking">正在檢查更新…</string>
+    <string name="update_latest">已經是最新版本囉</string>
+    <string name="update_failed">檢查更新失敗，請檢查網路後再試</string>
+    <string name="update_found_title">發現新版本 %1$s</string>
+    <string name="update_notes_title">這次更新了什麼</string>
+    <string name="update_size">安裝包大小：%1$s</string>
+    <string name="update_now">立即下載</string>
+    <string name="update_later">稍後再說</string>
+    <string name="update_release_page">下載慢？開啟發布頁手動下載</string>
     <string name="settings_engine">解析引擎</string>
+    <string name="settings_help">使用說明</string>
+    <string name="settings_help_sum">怎麼下載、檔案在哪、為什麼失敗</string>
     <string name="settings_license">開源授權</string>
     <string name="settings_license_sum">MIT · 第三方元件</string>
+    <string name="settings_share_app">把 Glimmer 推薦給同學</string>
+    <string name="settings_share_app_sum">發一句話和倉庫網址給同學</string>
+    <string name="settings_source">查看原始碼</string>
+    <string name="settings_replay">再看一遍歡迎引導</string>
+    <string name="settings_replay_sum">第一次開啟時的那 3 頁小介紹</string>
     <string name="settings_footer">Glimmer %1$s · 免費、無廣告、不收集資料。以 MIT 授權開源。</string>
     <string name="mode_system">跟隨系統</string>
     <string name="mode_light">淺色</string>
@@ -104,11 +190,54 @@
     <string name="common_cancel">取消</string>
     <string name="common_save">儲存</string>
     <string name="common_ok">知道了</string>
-    <string name="license_body">Glimmer（拾光）%1$s\n\n本應用以 MIT 授權開源。\n\n第三方元件：\n· yt-dlp（Unlicense）\n· yt-dlp-ejs（Unlicense / ISC / MIT）\n· Chaquopy（MIT）\n· AndroidX / Jetpack Compose / Material3（Apache-2.0）\n· FFmpeg 9.0.3：LGPL-2.1+，作為獨立可執行檔只做換封裝 / 合併，不重新編碼（Copyright (c) 2000-2026 the FFmpeg developers；原始碼來自 ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz）\n· 霞鶩文楷 Lite、Hanken Grotesk 字型：SIL OFL 1.1\n\n各平台名稱與圖示是其各自商標，僅用於標識對應平台，本應用與各平台沒有關聯。\n僅供個人學習、研究與備份本人依法享有權利或已取得授權的內容；不支援 DRM 內容。</string>
+    <string name="share_app_text">Glimmer（拾光）：把喜歡的影片，好好收起來。免費、無廣告、不收集資料，只支援安卓 8.0+ 64 位元。原始碼與新版：%1$s</string>
+
+    <string name="ob_brand">拾光 · Glimmer</string>
+    <string name="ob_skip">略過</string>
+    <string name="ob_next">下一步</string>
+    <string name="ob_start">開始使用</string>
+    <string name="ob1_title">歡迎來到拾光</string>
+    <string name="ob1_body">把喜歡的影片，好好收起來。\n免費、無廣告、不收集資料。</string>
+    <string name="ob2_title">貼上或分享，就會自動下載</string>
+    <string name="ob2_body">複製影片連結回到首頁點貼上；在其他 App 裡「分享 → 拾光」也會直接開始。\n自動辨識、自動選最高畫質。</string>
+    <string name="ob3_title">換成你喜歡的樣子</string>
+    <string name="ob3_body">設定裡有 6 套配色、淺色/深色，還能填上你的稱呼。\n每次回到首頁，都會有一句不一樣的暖心話。</string>
+
+    <string name="help_title">使用說明</string>
+    <string-array name="help_items">
+        <item>怎麼下載影片\n複製影片連結，回到首頁點貼上（或把連結「分享 → 拾光」），會自動辨識、自動選最高畫質並開始下載。進度看任務卡片和通知列。</item>
+        <item>下載好的檔案在哪\n影片在相簿 Glimmer 資料夾（Movies/Glimmer），音訊在 Music/Glimmer；「檔案」頁能看到所有下載記錄。</item>
+        <item>只要聲音\n輸入框左下角選「只要聲音」，之後只儲存音訊；已經下載好的影片，可以在「檔案」頁選單裡選「匯出音訊」。</item>
+        <item>想要某幾張畫面\n在「檔案」頁選單選「匯出關鍵影格（9 張）」，會儲存到相簿 Glimmer/Keyframes。</item>
+        <item>為什麼解析失敗\n先檢查連結是否完整；需要登入、地區限制或會員的內容暫時下載不了；網路不穩就換個網路再試。</item>
+        <item>換主題和稱呼\n設定 → 外觀：跟隨系統 / 淺色 / 深色、6 套配色，還能填稱呼，讓首頁問候帶上你的名字。</item>
+        <item>收藏和刪除\n在「檔案」頁點星標收藏，切到「收藏」只看喜歡的；選單裡可以開啟、分享、匯出或刪除（刪了就找不回來）。</item>
+        <item>隱私與開源\n不收集資料、無廣告、無帳號；連結和檔案只在本機處理。本專案以 MIT 開源，原始碼在 GitHub：Solara1020/glimmer。</item>
+    
+        <item>內建播放器\n在「檔案」頁點影片或音訊卡片，或點「開啟」，就會用拾光內建播放器播放：支援倍速、靜音、橫屏全螢幕；影片播放時回到桌面會自動進入子母畫面小窗，音訊切到背景會繼續播放，通知列和鎖定畫面可以控制。想用別的播放器，在選單裡選「用其他應用程式開啟」。</item>
+        <item>把照片變成主題\n設定 → 外觀 → 主題配色：點「照片主題」，選一張照片後可以手動拖動、縮放來裁切（裁切框按你螢幕的比例）；完成後照片會輕模糊鋪滿整個應用程式，卡片半透明，配色從照片裡自適應提取。亮照片自動用淺色樣式、暗照片用深色樣式，也可以在上面的「淺色 / 深色」手動切換；隨時可以更換或移除。</item></string-array>
+
+    <string name="license_body">Glimmer（拾光）%1$s\n\n本應用以 MIT 授權開源。\n\n第三方元件：\n· yt-dlp（Unlicense）\n· yt-dlp-ejs（Unlicense / ISC / MIT）\n· Chaquopy（MIT）\n· AndroidX / Jetpack Compose / Material3（Apache-2.0）\n· Media3 / ExoPlayer、AndroidX Palette（Apache-2.0）\n· FFmpeg 9.0.3：LGPL-2.1+，作為獨立可執行檔只做換封裝 / 合併，不重新編碼（Copyright (c) 2000-2026 the FFmpeg developers；原始碼來自 ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz）\n\n各平台名稱與圖示是其各自商標，僅用於標識對應平台，本應用與各平台沒有關聯。\n僅供個人學習、研究與備份本人依法享有權利或已取得授權的內容；不支援 DRM 內容。</string>
 
     <string name="notif_channel">下載進度</string>
     <string name="notif_preparing">正在準備下載…</string>
     <string name="notif_parsing">正在解析連結…</string>
     <string name="engine_loading">正在準備解析引擎…</string>
     <string name="engine_ready">解析引擎 yt-dlp %1$s · MIT 開源</string>
+
+    <!-- 内置播放器 / 照片主题 -->
+    <string name="files_action_open_with">用其他應用程式開啟</string>
+    <string name="player_failed">播放失敗：檔案可能已損壞或格式不支援</string>
+    <string name="photo_theme_title">照片</string>
+    <string name="photo_theme_add">照片主題</string>
+    <string name="photo_theme_replace">更換照片</string>
+    <string name="photo_theme_remove">移除照片主題</string>
+    <string name="photo_theme_hint">照片會輕模糊鋪滿整個應用程式，卡片半透明，顏色從照片裡取；「跟隨系統」會按照片明暗自動選淺色/深色樣式。</string>
+    <string name="photo_crop_title">裁切照片</string>
+    <string name="photo_crop_hint">拖動照片、雙指縮放，把喜歡的部分留在框裡（框的比例按你的螢幕）</string>
+    <string name="photo_crop_reset">重設</string>
+    <string name="photo_crop_done">完成</string>
+    <string name="photo_theme_applied">照片主題已套用</string>
+    <string name="photo_theme_failed">照片處理失敗，換一張試試</string>
+    <string name="photo_load_failed">讀不出這張照片，換一張試試</string>
 </resources>

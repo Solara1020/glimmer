@@ -1,8 +1,14 @@
 package app.glimmer.downloader
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import app.glimmer.downloader.ui.fmtSize
 import app.glimmer.downloader.ui.fmtSpeed
+import app.glimmer.downloader.ui.fmtSpeedLabel
+import app.glimmer.downloader.ui.fmtTime
 import app.glimmer.downloader.ui.theme.GlimmerThemes
+import app.glimmer.downloader.ui.theme.photoPalette
+import app.glimmer.downloader.ui.theme.readablePhotoAccent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -71,5 +77,83 @@ class GlimmerLogicTest {
             assertNotEquals(t.light.text, t.light.bg)
             assertNotEquals(t.light.accent, t.light.bg)
         }
+    }
+
+    @Test
+    fun greetingBagNeverRepeatsAndCoversAll() {
+        val pool = (1..12).map { "line $it" }
+        val bag = mutableListOf<String>()
+        var last = ""
+        val seen = ArrayList<String>()
+        repeat(24) {
+            val s = Greetings.drawFromBag(pool, bag, last)
+            assertNotEquals(last, s)
+            last = s
+            seen.add(s)
+        }
+        // 每一轮 12 句都出现且不重复
+        assertEquals(pool.toSet(), seen.take(12).toSet())
+        assertEquals(pool.toSet(), seen.drop(12).toSet())
+        assertEquals("", Greetings.drawFromBag(emptyList(), bag, last))
+    }
+
+    @Test
+    fun keyframeTimesAreEvenlySpaced() {
+        val t = Keyframes.times(10_000L, 9)
+        assertEquals(9, t.size)
+        assertTrue(t.zipWithNext().all { (a, b) -> a < b })
+        assertEquals(555_555L, t.first())
+        assertEquals(9_444_444L, t.last())
+        assertTrue(Keyframes.times(0L).isEmpty())
+    }
+
+    @Test
+    fun renameKeepsExtension() {
+        assertEquals("新名字.mp4", MediaStoreSaver.renamedDisplayName("旧名字.mp4", "新名字"))
+        assertEquals("Trip 2026.m4a", MediaStoreSaver.renamedDisplayName("a.m4a", "Trip 2026"))
+        assertEquals("NoExt", MediaStoreSaver.renamedDisplayName(null, "NoExt"))
+        assertEquals("a b.mp4", MediaStoreSaver.renamedDisplayName("x.mp4", "a/b"))
+    }
+
+    @Test
+    fun updaterComparesVersionsAndBuildsUrls() {
+        assertTrue(Updater.isNewer(2, 1))
+        assertFalse(Updater.isNewer(1, 1))
+        assertFalse(Updater.isNewer(0, 1))
+        val info = Updater.Info(versionName = "0.2.0", versionCode = 2, apk = "Glimmer-v0.2.0-arm64.apk")
+        assertEquals(
+            "https://gh-proxy.com/https://github.com/Solara1020/glimmer/releases/download/v0.2.0/Glimmer-v0.2.0-arm64.apk",
+            Updater.apkUrl(info),
+        )
+        assertEquals(
+            "https://github.com/Solara1020/glimmer/releases/download/v0.2.0/Glimmer-v0.2.0-arm64.apk",
+            Updater.apkUrl(info, mirrored = false),
+        )
+        assertEquals(4, Updater.manifestUrls.size)
+    }
+
+    @Test
+    fun playerTimeAndSpeedLabels() {
+        assertEquals("0:00", fmtTime(0L))
+        assertEquals("0:00", fmtTime(-5L))
+        assertEquals("3:05", fmtTime(185_000L))
+        assertEquals("1:02:03", fmtTime(3_723_000L))
+        assertEquals("1.0×", fmtSpeedLabel(1f))
+        assertEquals("0.75×", fmtSpeedLabel(0.75f))
+        assertEquals("1.25×", fmtSpeedLabel(1.25f))
+    }
+
+    @Test
+    fun photoAccentStaysReadable() {
+        assertTrue(readablePhotoAccent(Color(0xFF101010), true).luminance() >= 0.45f)
+        assertTrue(readablePhotoAccent(Color(0xFFFFFFFF), false).luminance() <= 0.33f)
+        val dark = photoPalette(0xFF101010.toInt(), 0xFF202020.toInt(), true)
+        assertTrue(dark.accent.luminance() >= 0.45f)
+        assertTrue(dark.brand.luminance() >= 0.45f)
+        assertEquals(0f, dark.bg.alpha)
+        assertTrue(dark.surface.alpha in 0.5f..0.95f)
+        val light = photoPalette(0xFFFFFFFF.toInt(), 0xFFEEEEEE.toInt(), false)
+        assertTrue(light.accent.luminance() <= 0.33f)
+        assertTrue(light.surface.alpha in 0.5f..0.95f)
     }
 }

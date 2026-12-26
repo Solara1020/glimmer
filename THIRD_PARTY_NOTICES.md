@@ -8,12 +8,14 @@ Glimmer 自身代码以 MIT 许可发布（见 `LICENSE`）。随包/构建使�
 | yt-dlp-ejs 0.9.0 | YouTube JS 验证脚本（与 yt-dlp 配套） | Unlicense（含 ISC/MIT 部分） | 随 yt-dlp 版本匹配 |
 | Chaquopy 17.x | 在 Android 上运行 Python | MIT | 构建插件与运行时 |
 | AndroidX / Jetpack Compose / Material3 / Lifecycle / Activity / Core | 安卓界面与基础库 | Apache-2.0 | 通过 Google Maven 引入 |
+| AndroidX Media3（ExoPlayer / Session / UI）1.11.2 | 内置播放器、后台播放服务与通知控制 | Apache-2.0 | 通过 Google Maven 引入 |
+| AndroidX Palette 1.0.0 | 照片主题提取配色 | Apache-2.0 | 通过 Google Maven 引入 |
 | Kotlin / kotlinx.coroutines | 语言与协程 | Apache-2.0 | |
-| 霞鹜文楷 Lite（LXGW WenKai Lite） | 标题字体（子集随包） | SIL Open Font License 1.1 | 保留字体名（RFN），子集/改名按 OFL 要求处理 |
-| Hanken Grotesk | 英文与数字字体（VDSans 来源） | SIL Open Font License 1.1 | |
+| 霞鹜文楷 Lite（LXGW WenKai Lite） | 标题字体（规划引入，尚未随包） | SIL Open Font License 1.1 | 后续引入时保留字体名（RFN），子集/改名按 OFL 要求处理 |
+| Hanken Grotesk | 英文与数字字体（规划引入，尚未随包） | SIL Open Font License 1.1 | |
 | FFmpeg（仅 LGPL-2.1+ 构建，独立可执行文件） | 合并封装 / HDR / AV1 等特殊场景 | LGPL-2.1-or-later | 不启用 `--enable-gpl/--enable-version3/--enable-nonfree`；随包附许可与源码获取方式（M2 起引入） |
 | QuickJS（MIT，规划用于 YouTube JS 运行时） | yt-dlp-ejs 运行时（`libqjs.so`） | MIT | M2 起按需引入 |
-| JUnit 4 / Truth / Turbine / Robolectric / MockWebServer | 仅单元测试 | EPL-1.0（仅测试）/ Apache-2.0 / Apache-2.0 / MIT / Apache-2.0 | 不随 APK 分发 |
+| JUnit 4 | 仅单元测试 | EPL-1.0（仅测试） | 不随 APK 分发 |
 
 ## 参考思路（未复制代码）
 

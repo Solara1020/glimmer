@@ -2,6 +2,7 @@ package app.glimmer.downloader
 
 import android.content.ContentValues
 import android.content.Context
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
@@ -93,8 +94,65 @@ internal object MediaStoreSaver {
         }
     }
 
+    /** 导出关键帧：JPEG 存到相册 Glimmer/关键帧（Pictures/Glimmer/关键帧）；返回 uri，失败 null */
+    suspend fun saveImage(ctx: Context, bmp: Bitmap, displayName: String, relativeDir: String = "Pictures/Glimmer/Keyframes"): Uri? = withContext(Dispatchers.IO) {
+        try {
+            val values = ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, displayName)
+                put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, relativeDir)
+                put(MediaStore.MediaColumns.IS_PENDING, 1)
+            }
+            val resolver = ctx.contentResolver
+            val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return@withContext null
+            try {
+                val ok = resolver.openOutputStream(uri)?.use { out -> bmp.compress(Bitmap.CompressFormat.JPEG, 90, out) } ?: false
+                if (!ok) error("jpeg compress failed")
+                resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+                uri
+            } catch (e: Exception) {
+                runCatching { resolver.delete(uri, null, null) }
+                null
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     fun safeName(s: String): String {
         val t = s.replace(Regex("[\\\\/:*?\"<>|\\r\\n\\t]"), " ").replace(Regex("\\s+"), " ").trim().trim('.').take(80)
         return t.ifEmpty { "Glimmer" }
+    }
+
+    /** 重命名后的显示名：保留旧文件名的扩展名；纯逻辑便于单测 */
+    fun renamedDisplayName(oldDisplayName: String?, newTitle: String): String {
+        val ext = oldDisplayName.orEmpty().substringAfterLast('.', "").trim()
+        val base = safeName(newTitle)
+        val okExt = ext.isNotEmpty() && ext.length <= 8 && ext.all { it.isLetterOrDigit() }
+        return if (okExt) "$base.$ext" else base
+    }
+
+    /**
+     * 重命名媒体库里的文件：更新 DISPLAY_NAME（保留原扩展名；MediaStore 会处理实际改名）。
+     * 成功返回 uri 字符串（改名后媒体库通常保持同一个 uri），失败返回 null。
+     */
+    suspend fun rename(ctx: Context, uri: Uri, newTitle: String): String? = withContext(Dispatchers.IO) {
+        try {
+            val resolver = ctx.contentResolver
+            var oldName: String? = null
+            resolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) oldName = c.getString(0)
+            }
+            val display = renamedDisplayName(oldName, newTitle)
+            val rows = resolver.update(
+                uri,
+                ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, display) },
+                null, null,
+            )
+            if (rows <= 0) return@withContext null
+            uri.toString()
+        } catch (e: Exception) {
+            null
+        }
     }
 }

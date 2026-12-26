@@ -25,8 +25,8 @@ android {
         applicationId = "app.glimmer.downloader"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.3.0"
+        versionCode = 5
+        versionName = "0.3.1"
         ndk {
             abiFilters += listOf("arm64-v8a")     // 只打 arm64，安装包小一半
         }

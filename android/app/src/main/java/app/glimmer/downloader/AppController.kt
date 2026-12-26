@@ -192,7 +192,7 @@ object AppController {
         if (updateChecking || !initialized) return
         updateChecking = true
         scope.launch {
-            val info = runCatching { Updater.fetchLatest() }.getOrNull()
+            val info = runCatching { Updater.fetchLatest(appVersionCode) }.getOrNull()
             val now = System.currentTimeMillis()
             lastUpdateCheck = now
             app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putLong("last_update_check", now).apply()

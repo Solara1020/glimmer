@@ -99,7 +99,7 @@ fun SettingsScreen() {
     var aiEdit by remember { mutableStateOf("") }
     var aiDraft by remember { mutableStateOf("") }
     val versionName = remember {
-        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "0.2.1"
+        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "0.3.1"
     }
     // 照片主题：系统相册选图（Photo Picker，无需存储权限）→ 手动裁切
     val photo = AppController.photoTheme

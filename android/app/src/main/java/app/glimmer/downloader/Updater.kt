@@ -86,12 +86,17 @@ object Updater {
         }
     }.getOrNull()
 
-    /** 依次尝试各个入口；都失败返回 null */
-    suspend fun fetchLatest(): Info? = withContext(Dispatchers.IO) {
+    /**
+     * 依次尝试各个入口：发现比当前新的版本立刻返回（不被缓存了旧版本的镜像卡住）；
+     * 都不比当前新时返回读到的最高版本（给「已是最新」用）；全部失败返回 null。
+     */
+    suspend fun fetchLatest(currentCode: Int = 0): Info? = withContext(Dispatchers.IO) {
+        var best: Info? = null
         for (u in manifestUrls) {
-            val info = fetchText(u)?.let { parse(it) }
-            if (info != null) return@withContext info
+            val info = fetchText(u)?.let { parse(it) } ?: continue
+            if (info.versionCode > currentCode) return@withContext info
+            if (best == null || info.versionCode > best.versionCode) best = info
         }
-        null
+        best
     }
 }

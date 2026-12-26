@@ -1,14 +1,14 @@
 {
-  "versionName": "0.3.0",
-  "versionCode": 4,
+  "versionName": "0.3.1",
+  "versionCode": 5,
   "date": "2026-12-27",
-  "size": 36549144,
-  "sha256": "A7AE1ECF01161EAA8D1AA7E97003A04F15CE89DD18A38D82E5A0593960703364",
-  "apk": "Glimmer-v0.3.0-arm64.apk",
+  "size": 36549368,
+  "sha256": "1709656853836F4013B725603A0FE72CA790B4A6C0AF1BE6BB9D103DA32BE4DD",
+  "apk": "Glimmer-v0.3.1-arm64.apk",
   "notes": [
-    "小拾（内置 Agent，AI 助手）回来了：底部新增「小拾」页，默认关闭；设置 → 小拾 填 OpenAI 兼容接口地址 / API Key（只存本机）/ 模型名，带测试连接；不内置任何 Key",
-    "小拾两层工具：本地意图识别（没配 Key 也能用：发链接下载、导出最近视频的关键帧 / 音频、查最近下载记录，简中/繁中/English）＋ 模型 function calling（download_link / export_keyframes / export_audio / list_downloads；tools 被拒自动回落；length 截断保护；同轮去重）",
-    "对话页支持气泡对话、示例句、思考中、清空、本机提示气泡、错误说明；对话存本机 ai_chat.json；使用帮助新增小拾说明；三语文案补齐",
-    "同步包含 0.2.1 自动检查更新（启动 4 秒静默查、每日最多一次、新版弹窗、自动检查开关、跳过此版本）与 0.2.0 全部功能（内置播放器/后台/画中画、照片主题裁切自适应、首页洗牌问候、文件页搜索筛选重命名导出）"
+    "修复检查更新被单个镜像缓存卡住：依次尝试 jsDelivr / gh-proxy / ghproxy.net / raw，发现比当前新的版本就继续/立即采用（旧逻辑是第一个能读到的入口就停）",
+    "小拾（内置 Agent）首次上线：底部「小拾」页 + 设置 → 小拾（接口地址 / API Key 只存本机 / 模型 / 测试连接）；本地意图兜底 + 模型 function calling（download_link / export_keyframes / export_audio / list_downloads）",
+    "同步包含 0.2.1 自动检查更新（启动 4 秒静默查、每 24 小时最多一次、新版弹窗、自动检查开关、跳过此版本）与 0.2.0 全部功能（内置播放器/后台/画中画、照片主题裁切自适应、首页洗牌问候、文件页搜索筛选重命名导出）",
+    "三语文案补齐（小拾、引导、帮助 11 条）；JVM 单测 19/19；版本 0.3.1（versionCode 5）"
   ]
 }
